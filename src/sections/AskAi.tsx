@@ -4,7 +4,7 @@ import { Face } from '../brand/Face'
 import { Check, SectionHead } from '../components/ui'
 import { useSeen } from '../lib/motion'
 
-/** Example questions for the read-only Claude connection. Each one matches a tool that exists. */
+/** Example questions for the read-only AI (MCP) connection. Each one matches a tool that exists. */
 export default function AskAi({ t }: { t: Copy['ai'] }) {
   const [ref, seen] = useSeen<HTMLDivElement>()
   const [pick, setPick] = useState(0)

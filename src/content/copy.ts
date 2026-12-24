@@ -69,14 +69,14 @@ const th = {
   },
   ai: {
     title: 'อยากรู้อะไร ถามได้เลย',
-    lede: 'เชื่อม Dentsis กับ Claude แล้วถามเรื่องคลินิกเป็นภาษาปกติ ไม่ต้องเปิดรายงานทีละหน้า',
+    lede: 'เชื่อม Dentsis กับ AI แล้วถามเรื่องคลินิกเป็นภาษาปกติ ไม่ต้องเปิดรายงานทีละหน้า',
     qa: [
       { q: 'พรุ่งนี้หมอปรางว่างช่วงไหนบ้าง', a: 'พรุ่งนี้หมอปรางว่าง 3 ช่วง', rows: [['10:00–11:30', 'ชั่วโมงครึ่ง'], ['14:00–15:00', '1 ชั่วโมง'], ['16:30–18:00', 'ชั่วโมงครึ่ง']] },
       { q: 'เดือนนี้รายรับเป็นยังไง', a: 'รายรับเดือนนี้ 1,284,500 บาท ก่อนหักค่าแล็บ', rows: [['ส่วนของหมอ', '฿532,000'], ['ส่วนของคลินิก', '฿752,500']] },
       { q: 'พรุ่งนี้มีนัดกี่คน', a: 'พรุ่งนี้มี 14 นัด หมอต้นปิดรับนัด 12:00–13:00 น.', rows: [['หมอปราง', '5 นัด'], ['หมอต้น', '4 นัด'], ['หมอมิว', '5 นัด']] },
     ],
     guards: ['อ่านได้อย่างเดียว แก้ข้อมูลไม่ได้', 'เบอร์โทรคนไข้ถูกปิดบางส่วน', 'แอดมินเท่านั้นที่เปิดให้เชื่อม และเลิกเชื่อมได้ทุกเมื่อ'],
-    note: 'คำตอบในภาพเป็นตัวอย่าง ต้องมีบัญชี Claude',
+    note: 'คำตอบในภาพเป็นตัวอย่าง ต้องมีบัญชี AI ที่รองรับ',
   },
   more: {
     title: 'งานหลังบ้านก็อยู่ที่เดียวกัน',
@@ -100,7 +100,7 @@ const th = {
     custom: 'คุยกันตามขนาด',
     plans: [
       { name: 'Starter', desc: 'ผู้ใช้ 1–3 คน', price: '3,900', features: ['ทะเบียนคนไข้ไม่จำกัด', 'ตารางนัดแยกตามหมอ', 'รายรับรายวันและค่ามือหมอ', 'รายงานพิมพ์ได้'] },
-      { name: 'Clinic', desc: 'ผู้ใช้ 4–10 คน', price: '7,900', features: ['ทุกอย่างใน Starter', 'สต็อกรายห้องและแจ้งสั่งของ', 'ลงเวลา ลา OT และเงินเดือน ผ่าน LINE', 'ภาพรวมการเงิน ค่าแล็บ และเจ้าหนี้', 'เชื่อมกับ Claude'] },
+      { name: 'Clinic', desc: 'ผู้ใช้ 4–10 คน', price: '7,900', features: ['ทุกอย่างใน Starter', 'สต็อกรายห้องและแจ้งสั่งของ', 'ลงเวลา ลา OT และเงินเดือน ผ่าน LINE', 'ภาพรวมการเงิน ค่าแล็บ และเจ้าหนี้', 'เชื่อมต่อกับ AI'] },
       { name: 'Enterprise', desc: 'ผู้ใช้มากกว่า 10 คน', price: '', features: ['ทุกอย่างใน Clinic', 'วางแผนย้ายข้อมูลร่วมกัน', 'อบรมทีมตามหน้าที่'] },
     ],
   },
@@ -205,14 +205,14 @@ const en: Copy = {
   },
   ai: {
     title: 'Just ask your clinic',
-    lede: 'Connect Dentsis to Claude and ask in plain language, instead of opening one report after another.',
+    lede: 'Connect Dentsis to AI and ask in plain language, instead of opening one report after another.',
     qa: [
       { q: 'When is Dr. Prang free tomorrow?', a: 'Dr. Prang has 3 free slots tomorrow.', rows: [['10:00–11:30', '1.5 hours'], ['14:00–15:00', '1 hour'], ['16:30–18:00', '1.5 hours']] },
       { q: 'How is income this month?', a: 'Income this month is ฿1,284,500 before lab costs.', rows: [['Dentists', '฿532,000'], ['Clinic', '฿752,500']] },
       { q: 'How many patients tomorrow?', a: '14 bookings tomorrow. Dr. Ton is closed 12:00–13:00.', rows: [['Dr. Prang', '5'], ['Dr. Ton', '4'], ['Dr. Mew', '5']] },
     ],
     guards: ['Read only, it cannot change anything', 'Patient phone numbers are partly hidden', 'Only an admin can connect it, and can disconnect any time'],
-    note: 'Answers shown are examples. Needs a Claude account.',
+    note: 'Answers shown are examples. Needs an account with a supported AI app.',
   },
   more: {
     title: 'The back office lives here too',
@@ -236,7 +236,7 @@ const en: Copy = {
     custom: 'Let’s talk',
     plans: [
       { name: 'Starter', desc: '1–3 users', price: '3,900', features: ['Unlimited patient records', 'Appointments per dentist', 'Daily income and dentist fees', 'Printable reports'] },
-      { name: 'Clinic', desc: '4–10 users', price: '7,900', features: ['Everything in Starter', 'Stock by room and ordering', 'Time, leave, OT and payroll through LINE', 'Finance overview, labs and suppliers', 'Connects to Claude'] },
+      { name: 'Clinic', desc: '4–10 users', price: '7,900', features: ['Everything in Starter', 'Stock by room and ordering', 'Time, leave, OT and payroll through LINE', 'Finance overview, labs and suppliers', 'Connects to AI'] },
       { name: 'Enterprise', desc: 'More than 10 users', price: '', features: ['Everything in Clinic', 'A data migration plan made with you', 'Training for each role'] },
     ],
   },
