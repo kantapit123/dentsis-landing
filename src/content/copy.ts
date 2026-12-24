@@ -103,7 +103,7 @@ const th = {
       { face: 'box', title: 'สต็อกรายห้อง', body: 'รู้ว่าของอยู่ห้องไหน หมดอายุเมื่อไร และถึงเวลาสั่งหรือยัง' },
       { face: 'coin', title: 'ค่าแล็บ เจ้าหนี้ รายจ่าย', body: 'เห็นยอดค้างจ่ายและวันครบกำหนด กดจ่ายทีละหลายรายการได้' },
       { face: 'calendar', title: 'คนไข้เลื่อนนัดไม่หลุด', body: 'รายชื่อคนที่ยังไม่ได้วันใหม่ และคนที่ครบรอบขูดหินปูน' },
-      { face: 'bag', title: 'รายงานพร้อมใช้', body: 'รายงานรายวันและรายเดือน พิมพ์หรือส่งออกเป็น Excel ได้' },
+      { face: 'bag', title: 'ใครเห็นอะไร แยกตามหน้าที่', body: 'เจ้าของ พนักงาน และหมอ เห็นเฉพาะเมนูที่ต้องใช้' },
     ],
   },
   pricing: {
@@ -253,7 +253,7 @@ const en: Copy = {
       { face: 'box', title: 'Stock by room', body: 'Know which room it is in, when it expires and when to order.' },
       { face: 'coin', title: 'Labs, suppliers, expenses', body: 'See what is owed and when it is due, and pay several at once.' },
       { face: 'calendar', title: 'No lost patients', body: 'Who still needs a new date, and who is due for scaling.' },
-      { face: 'bag', title: 'Reports ready to go', body: 'Daily and monthly reports to print or export to Excel.' },
+      { face: 'bag', title: 'The right view for each role', body: 'Owners, staff and dentists only see the menus they need.' },
     ],
   },
   pricing: {

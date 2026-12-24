@@ -82,7 +82,7 @@ export function Dee({ className }: { className?: string }) {
   )
 }
 
-export type FaceName = 'calendar' | 'coin' | 'box' | 'bag' | 'chat' | 'sun'
+export type FaceName = 'calendar' | 'coin' | 'box' | 'bag' | 'chat' | 'clock' | 'sun'
 
 /** `open` 0–1 is how wide the smile is. */
 export function Face({ name, className, onDark, open = 1, asleep, delay }: { name: FaceName; className?: string; onDark?: boolean; open?: number; asleep?: boolean; delay?: number }) {
@@ -126,6 +126,13 @@ export function Face({ name, className, onDark, open = 1, asleep, delay }: { nam
       <>
         <path fill={c} d="M48 7c24 0 42 16 42 38S72 83 48 83c-5 0-10-.7-14.5-2L17 90.5c-2.5 1.3-5-.6-4.5-3.3L15 73C9.5 66 6 56 6 45 6 23 24 7 48 7z" />
         {face(48, 36, 1.1)}
+      </>
+    ),
+    clock: (
+      <>
+        <path d="M12 22a13 13 0 0 1 19-13zM84 22a13 13 0 0 0-19-13zM22 82l-8 9M74 82l8 9" fill={c} stroke={c} strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
+        <circle cx="48" cy="52" r="38" fill={c} />
+        {face(48, 46, 1.1)}
       </>
     ),
     sun: (
