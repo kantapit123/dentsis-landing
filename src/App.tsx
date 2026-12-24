@@ -3,7 +3,7 @@ import { copy, type Language } from './content/copy'
 import Header from './sections/Header'
 import Hero, { Facts } from './sections/Hero'
 import Day, { type Tone } from './sections/Day'
-import Screens from './sections/Screens'
+import Computer from './pc/Computer'
 import Fees from './sections/Fees'
 import AskAi from './sections/AskAi'
 import More from './sections/More'
@@ -28,7 +28,8 @@ export default function App() {
         <Hero t={t.hero} />
         <Facts t={t.facts} />
         <Day t={t.day} sample={t.sample} onTone={setSky} />
-        <Screens t={t.screens} />
+        {/* Remounts on a language change: its sample data is text in that language */}
+        <Computer key={language} t={t.pc} />
         <Fees t={t.df} sample={t.sample} />
         <AskAi t={t.ai} />
         <More t={t.more} />
