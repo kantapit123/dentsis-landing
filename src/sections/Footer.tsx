@@ -1,38 +1,18 @@
-import type { Translations } from '../content/translations'
-import { Logo } from '../components/ui'
+import type { Copy } from '../content/copy'
+import { Wordmark } from '../brand/Face'
 
-export default function Footer({ t, nav }: { t: Translations['footer']; nav: Translations['nav'] }) {
-  const links = [
-    { href: '#day', label: nav.day },
-    { href: '#df', label: nav.df },
-    { href: '#staff', label: nav.staff },
-    { href: '#pricing', label: nav.pricing },
-    { href: '#faq', label: nav.faq },
-    { href: '#contact', label: nav.cta },
-  ]
+export default function Footer({ t }: { t: Copy['footer'] }) {
   return (
-    <footer className="bg-night text-[#A9C0CC]">
-      <div className="wrap flex flex-col gap-8 py-12" style={{ paddingBottom: 'max(48px, env(safe-area-inset-bottom, 0px))' }}>
-        <div className="flex flex-col justify-between gap-8 md:flex-row md:items-center">
-          <div>
-            <span className="sr-only">Dentsis</span>
-            <Logo className="h-9 w-auto" onDark />
-            <p className="mt-2 text-[13.5px]">{t.tagline}</p>
-          </div>
-          <nav className="flex flex-wrap gap-x-6 gap-y-2 text-[14px]" aria-label="Footer">
-            {links.map((l) => (
-              <a key={l.href} href={l.href} className="hover:text-white">
-                {l.label}
-              </a>
-            ))}
-          </nav>
-        </div>
-        <div className="flex items-center justify-between border-t border-night-rule pt-6 text-[13px]">
-          <span>{t.rights}</span>
-          <a href="#top" className="hover:text-white">
-            {t.top} ↑
-          </a>
-        </div>
+    <footer className="overflow-hidden bg-teal-night text-teal-soft">
+      <div className="wrap flex flex-wrap items-center justify-between gap-x-8 gap-y-2 py-10 text-[16px]">
+        <p>{t.tagline}</p>
+        <p>{t.rights}</p>
+        <a href="#top" className="min-h-11 content-center font-semibold text-white underline underline-offset-4">
+          {t.top}
+        </a>
+      </div>
+      <div className="-mb-[3.4vw] px-[max(12px,2.2vw)]">
+        <Wordmark onDark className="block w-full" />
       </div>
     </footer>
   )

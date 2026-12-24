@@ -1,30 +1,27 @@
 /** @type {import('tailwindcss').Config} */
-// Layout concept: the clinic's appointment book. Pages are ruled like a
-// day sheet, sections follow the clock, and the brand teal marks "now".
+// Concept: one clinic day. The page is a poster in the brand teal; the only yellow on it is the characters' eyes.
 export default {
-  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
+  content: ['./index.html', './src/**/*.{ts,tsx}'],
   theme: {
     extend: {
       colors: {
-        paper: '#F2F6F6', // cool sheet, slight teal bias
-        card: '#FFFFFF',
-        ink: '#0C2330', // deep navy-teal text
-        'ink-2': '#4A5F6C', // secondary text
-        rule: '#D4DEE1', // grid lines
-        'rule-soft': '#E6EDEF',
-        brand: { DEFAULT: '#0A6E70', deep: '#07393B', wash: '#EAF3F2' },
-        mint: { DEFAULT: '#35D0BA', ink: '#0B7A6A', wash: '#DDF6F1' },
-        amber: { DEFAULT: '#D9822B', ink: '#9A5410', wash: '#FBEEDD' },
-        night: { DEFAULT: '#0A1D28', 2: '#12303F', rule: '#21475A' },
-        chat: '#06C755',
+        teal: { DEFAULT: '#0A6E70', deep: '#07393B', night: '#042426', soft: '#BFE0DE', wash: '#EAF3F2' },
+        ink: { DEFAULT: '#07393B', 2: '#48605F' },
+        rule: '#D5E3E2',
       },
       fontFamily: {
-        display: ['"Bai Jamjuree"', '"IBM Plex Sans Thai"', 'system-ui', 'sans-serif'],
+        display: ['Outfit', 'Anuphan', 'system-ui', 'sans-serif'],
         sans: ['"IBM Plex Sans Thai"', 'system-ui', '-apple-system', 'sans-serif'],
-        mono: ['"IBM Plex Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
       },
-      maxWidth: { page: '1200px' },
+      maxWidth: { page: '1280px' },
     },
   },
-  plugins: [],
+  plugins: [
+    // Phones with the browser bars showing, and very small ones: the clinic day must still fit one screen.
+    // Variants, not `screens`: a raw screen would switch off Tailwind's max-* variants.
+    ({ addVariant }) => {
+      addVariant('short', '@media (max-width: 1023px) and (max-height: 780px)')
+      addVariant('tiny', '@media (max-width: 1023px) and (max-height: 600px)')
+    },
+  ],
 }

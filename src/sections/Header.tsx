@@ -1,89 +1,62 @@
 import { useEffect, useState } from 'react'
-import type { Language, Translations } from '../content/translations'
-import { Logo } from '../components/ui'
+import type { Copy, Language } from '../content/copy'
+import { Wordmark } from '../brand/Face'
+import type { Tone } from './Day'
 
-interface Props {
-  language: Language
-  setLanguage: (l: Language) => void
-  t: Translations['nav']
-}
-
-export default function Header({ language, setLanguage, t }: Props) {
+export default function Header({ language, setLanguage, t, sky }: { language: Language; setLanguage: (l: Language) => void; t: Copy['nav']; sky: Tone }) {
   const [open, setOpen] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
+  const [solid, setSolid] = useState(false)
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8)
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
+    const read = () => setSolid(window.scrollY > window.innerHeight * 0.75)
+    read()
+    window.addEventListener('scroll', read, { passive: true })
+    return () => window.removeEventListener('scroll', read)
   }, [])
 
   const links = [
-    { href: '#day', label: t.day },
-    { href: '#df', label: t.df },
-    { href: '#staff', label: t.staff },
-    { href: '#pricing', label: t.pricing },
-    { href: '#faq', label: t.faq },
+    ['#day', t.day],
+    ['#df', t.df],
+    ['#ai', t.ai],
+    ['#more', t.more],
+    ['#pricing', t.pricing],
+    ['#faq', t.faq],
   ]
+  const paper = open || (solid && !sky)
+  const light = paper || sky === 'light' // dark text and logo
 
   return (
-    <header
-      className={`sticky z-40 border-b transition-colors ${scrolled || open ? 'border-rule bg-paper/95 backdrop-blur' : 'border-transparent bg-paper'}`}
-      style={{ top: 'env(safe-area-inset-top, 0px)' }}
-    >
+    <header className={`fixed inset-x-0 top-0 z-40 transition-colors duration-300 ${light ? 'text-ink' : 'text-white'} ${paper ? 'bg-white shadow-[0_1px_0_#D5E3E2]' : ''}`} style={{ paddingTop: 'env(safe-area-inset-top, 0px)' }}>
       <div className="wrap flex h-16 items-center justify-between gap-6">
-        <a href="#top" className="flex items-center gap-2.5" aria-label="Dentsis">
-          <Logo className="h-8 w-auto" />
+        <a href="#top" aria-label="Dentsis" className={`transition-opacity duration-300 ${solid || open ? '' : 'pointer-events-none opacity-0'}`} tabIndex={solid || open ? 0 : -1}>
+          <Wordmark className="h-8 w-auto" onDark={!light} />
         </a>
-
-        <nav className="hidden items-center gap-7 lg:flex" aria-label="Main">
-          {links.map((l) => (
-            <a key={l.href} href={l.href} className="text-[15px] font-medium text-ink-2 transition-colors hover:text-ink">
-              {l.label}
+        <nav className="hidden items-center gap-7 text-[16px] font-medium lg:flex" aria-label="Main">
+          {links.map(([href, label]) => (
+            <a key={href} href={href} className="underline-offset-8 hover:underline">
+              {label}
             </a>
           ))}
         </nav>
-
-        <div className="flex items-center gap-3">
-          <div className="flex rounded-full border border-rule bg-card p-0.5 font-mono text-[12px] font-medium" role="group" aria-label="Language">
-            {(['th', 'en'] as const).map((l) => (
-              <button
-                key={l}
-                type="button"
-                onClick={() => setLanguage(l)}
-                aria-pressed={language === l}
-                className={`rounded-full px-2.5 py-1 uppercase transition-colors ${language === l ? 'bg-ink text-white' : 'text-ink-2 hover:text-ink'}`}
-              >
-                {l}
-              </button>
-            ))}
-          </div>
-          <a href="#contact" className="btn-primary hidden !px-5 !py-2.5 sm:inline-flex">
+        <div className="flex items-center gap-2">
+          <button type="button" onClick={() => setLanguage(language === 'th' ? 'en' : 'th')} className="h-11 rounded-full px-3 text-[15px] font-semibold hover:bg-black/5" lang={language === 'th' ? 'en' : 'th'}>
+            {language === 'th' ? 'English' : 'ไทย'}
+          </button>
+          <a href="#contact" className={`btn hidden !h-11 !px-5 !text-[16px] sm:inline-flex ${light ? 'bg-teal text-white hover:bg-teal-deep' : 'bg-white text-teal-deep hover:bg-teal-soft'}`}>
             {t.cta}
           </a>
-          <button
-            type="button"
-            className="rounded-full border border-rule bg-card px-3.5 py-2 text-[14px] font-medium lg:hidden"
-            onClick={() => setOpen((v) => !v)}
-            aria-expanded={open}
-            aria-controls="mobile-nav"
-          >
+          <button type="button" className={`h-11 rounded-full border px-4 text-[15px] font-semibold lg:hidden ${light ? 'border-rule' : 'border-white/40'}`} onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-controls="mobile-nav">
             {open ? t.close : t.menu}
           </button>
         </div>
       </div>
-
-      <nav id="mobile-nav" hidden={!open} className="border-t border-rule lg:hidden" aria-label="Mobile">
-        <div className="wrap flex flex-col py-3">
-          {links.map((l) => (
-            <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="border-b border-rule-soft py-3 text-[16px] font-medium last:border-0">
-              {l.label}
+      <nav id="mobile-nav" hidden={!open} className="bg-white lg:hidden" aria-label="Mobile">
+        <div className="wrap flex flex-col pb-6">
+          {[...links, ['#contact', t.cta]].map(([href, label]) => (
+            <a key={href} href={href} onClick={() => setOpen(false)} className="border-t border-rule py-3.5 font-display text-[20px] font-semibold">
+              {label}
             </a>
           ))}
-          <a href="#contact" onClick={() => setOpen(false)} className="btn-primary mt-3">
-            {t.cta}
-          </a>
         </div>
       </nav>
     </header>
