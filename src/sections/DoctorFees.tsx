@@ -30,7 +30,7 @@ export default function DoctorFees({ t }: { t: Translations['df'] }) {
         <div className="rounded-[20px] border border-rule bg-card">
           <div className="flex items-center justify-between border-b border-rule px-5 py-3.5">
             <span className="font-display text-[16px] font-semibold">{t.caseTitle}</span>
-            <span className="rounded-full bg-blue-wash px-2.5 py-0.5 text-[12px] font-semibold text-blue-deep">{t.try}</span>
+            <span className="rounded-full bg-brand-wash px-2.5 py-0.5 text-[12px] font-semibold text-brand-deep">{t.try}</span>
           </div>
 
           <div className="overflow-x-auto">
@@ -68,7 +68,7 @@ export default function DoctorFees({ t }: { t: Translations['df'] }) {
                   step={5}
                   value={rate}
                   onChange={(e) => setRate(Number(e.target.value))}
-                  className="w-full accent-[#2F6FED]"
+                  className="w-full accent-brand"
                 />
                 <output htmlFor="df-rate" className="num w-12 text-right font-mono text-[15px] font-medium">
                   {rate}%
@@ -107,7 +107,7 @@ export default function DoctorFees({ t }: { t: Translations['df'] }) {
           <div className="border-t border-rule px-5 py-5" aria-live="polite">
             {/* bar drawn to one scale: DF + top-up = payout; tick = guarantee */}
             <div className="relative h-3 rounded-full bg-rule-soft">
-              <div className="absolute inset-y-0 left-0 rounded-l-full bg-blue transition-[width] duration-300" style={{ width: `${r.dfPct}%` }} />
+              <div className="absolute inset-y-0 left-0 rounded-l-full bg-brand transition-[width] duration-300" style={{ width: `${r.dfPct}%` }} />
               <div
                 className="absolute inset-y-0 rounded-r-full bg-mint transition-all duration-300"
                 style={{ left: `${r.dfPct}%`, width: `${r.topPct}%`, backgroundImage: 'repeating-linear-gradient(135deg, transparent 0 4px, rgba(255,255,255,.45) 4px 7px)' }}
@@ -118,7 +118,7 @@ export default function DoctorFees({ t }: { t: Translations['df'] }) {
             <dl className="num mt-5 grid grid-cols-3 gap-3">
               <div>
                 <dt className="flex items-center gap-1.5 text-[12.5px] text-ink-2">
-                  <span className="h-2 w-2 rounded-sm bg-blue" />
+                  <span className="h-2 w-2 rounded-sm bg-brand" />
                   {t.dfTotal}
                 </dt>
                 <dd className="font-mono text-[17px] font-medium sm:text-[19px]">{baht(r.df)}</dd>

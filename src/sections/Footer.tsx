@@ -14,12 +14,10 @@ export default function Footer({ t, nav }: { t: Translations['footer']; nav: Tra
     <footer className="bg-night text-[#A9C0CC]">
       <div className="wrap flex flex-col gap-8 py-12" style={{ paddingBottom: 'max(48px, env(safe-area-inset-bottom, 0px))' }}>
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-center">
-          <div className="flex items-center gap-3">
-            <Logo className="h-9 w-9" />
-            <div>
-              <p className="font-display text-[20px] font-bold leading-none text-white">Dentsis</p>
-              <p className="mt-1 text-[13.5px]">{t.tagline}</p>
-            </div>
+          <div>
+            <span className="sr-only">Dentsis</span>
+            <Logo className="h-9 w-auto" onDark />
+            <p className="mt-2 text-[13.5px]">{t.tagline}</p>
           </div>
           <nav className="flex flex-wrap gap-x-6 gap-y-2 text-[14px]" aria-label="Footer">
             {links.map((l) => (

@@ -34,8 +34,7 @@ export default function Header({ language, setLanguage, t }: Props) {
     >
       <div className="wrap flex h-16 items-center justify-between gap-6">
         <a href="#top" className="flex items-center gap-2.5" aria-label="Dentsis">
-          <Logo className="h-8 w-8" />
-          <span className="font-display text-[21px] font-bold tracking-tight text-ink">Dentsis</span>
+          <Logo className="h-8 w-auto" />
         </a>
 
         <nav className="hidden items-center gap-7 lg:flex" aria-label="Main">

@@ -13,8 +13,8 @@ const toMin = (hhmm: string) => {
 const y = (min: number) => ((min - START) / 30) * ROW
 
 const tone = {
-  arrived: { box: 'bg-blue-wash border-blue/25', dot: 'bg-blue' },
-  confirmed: { box: 'bg-mint-wash border-mint/40', dot: 'bg-mint-ink' },
+  arrived: { box: 'bg-brand/15 border-brand/40', dot: 'bg-brand' },
+  confirmed: { box: 'bg-mint-wash border-mint/40', dot: 'bg-mint' },
   pending: { box: 'bg-card border-amber border-dashed', dot: 'bg-amber' },
 } as const
 
@@ -96,9 +96,9 @@ function AppointmentBoard({ t }: { t: Translations['board'] }) {
 
         {/* now line */}
         <div className="pointer-events-none absolute left-0 right-0 flex items-center" style={{ top: y(NOW) }} aria-hidden="true">
-          <span className="num ml-0.5 rounded bg-blue px-1 font-mono text-[10.5px] font-medium leading-[16px] text-white">10:40</span>
-          <span className="now-dot -ml-px h-2 w-2 rounded-full bg-blue" />
-          <span className="h-px flex-1 bg-blue" />
+          <span className="num ml-0.5 rounded bg-brand px-1 font-mono text-[10.5px] font-medium leading-[16px] text-white">10:40</span>
+          <span className="now-dot -ml-px h-2 w-2 rounded-full bg-brand" />
+          <span className="h-px flex-1 bg-brand" />
         </div>
       </div>
 
@@ -134,7 +134,7 @@ export default function Hero({ t, board }: { t: Translations['hero']; board: Tra
           </p>
           <h1 className="font-display text-[clamp(2.4rem,4.9vw,3.9rem)] font-bold leading-[1.22] tracking-[-0.015em]">
             <span className="block">{t.titleA}</span>
-            <span className="block text-blue">{t.titleB}</span>
+            <span className="block text-brand">{t.titleB}</span>
           </h1>
           <p className="lede !text-[18px]">{t.lede}</p>
           <div className="flex flex-wrap gap-3">

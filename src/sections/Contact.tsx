@@ -31,7 +31,7 @@ export default function Contact({ t }: { t: Translations['contact'] }) {
   }
 
   const input = (k: Field) =>
-    `w-full rounded-xl border bg-card px-4 py-3 text-[15px] outline-none transition-colors focus:border-blue focus:ring-2 focus:ring-blue/20 ${errors[k] ? 'border-amber' : 'border-rule'}`
+    `w-full rounded-xl border bg-card px-4 py-3 text-[15px] outline-none transition-colors focus:border-brand focus:ring-2 focus:ring-brand/20 ${errors[k] ? 'border-amber' : 'border-rule'}`
 
   const label = (k: Field, text: string, required = false, type = 'text') => (
     <div className="flex flex-col gap-1.5">
@@ -92,7 +92,7 @@ export default function Contact({ t }: { t: Translations['contact'] }) {
                 <legend className="mb-1.5 text-[13.5px] font-semibold">{f.dentists}</legend>
                 <div className="flex flex-wrap gap-2">
                   {DENTISTS.map((d) => (
-                    <label key={d} className={`num cursor-pointer rounded-full border px-4 py-2 font-mono text-[14px] transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-blue ${data.dentists === d ? 'border-ink bg-ink text-white' : 'border-rule bg-card hover:border-ink'}`}>
+                    <label key={d} className={`num cursor-pointer rounded-full border px-4 py-2 font-mono text-[14px] transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand ${data.dentists === d ? 'border-ink bg-ink text-white' : 'border-rule bg-card hover:border-ink'}`}>
                       <input type="radio" id={`c-dentists-${d}`} name="dentists" value={d} checked={data.dentists === d} onChange={set('dentists')} className="sr-only" />
                       {d}
                     </label>

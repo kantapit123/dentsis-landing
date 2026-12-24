@@ -3,9 +3,9 @@ import { SectionHead } from '../components/ui'
 
 const roleTone: Record<string, string> = {
   staff: 'bg-mint-wash text-mint-ink',
-  front: 'bg-blue-wash text-blue-deep',
+  front: 'bg-brand-wash text-brand-deep',
   assistant: 'bg-amber-wash text-amber-ink',
-  doctor: 'bg-blue-wash text-blue-deep',
+  doctor: 'bg-brand-wash text-brand-deep',
   owner: 'bg-ink text-white',
 }
 
@@ -25,7 +25,7 @@ export default function ClinicDay({ t }: { t: Translations['day'] }) {
           {t.steps.map((s) => (
             <li key={s.time} className="relative grid grid-cols-[64px_16px_minmax(0,1fr)] gap-x-4 py-6 sm:grid-cols-[80px_16px_minmax(0,1fr)]">
               <time className="num pt-0.5 text-right font-mono text-[17px] font-medium text-ink sm:text-[19px]">{s.time}</time>
-              <span className="relative z-10 mt-2 h-3.5 w-3.5 rounded-full border-[3px] border-card bg-blue ring-1 ring-rule" aria-hidden="true" />
+              <span className="relative z-10 mt-2 h-3.5 w-3.5 rounded-full border-[3px] border-card bg-brand ring-1 ring-rule" aria-hidden="true" />
               <div className="flex flex-col gap-2 border-b border-rule-soft pb-6">
                 <span className={`w-fit rounded-full px-2.5 py-0.5 text-[12px] font-semibold ${roleTone[s.role]}`}>{t.roles[s.role as keyof typeof t.roles]}</span>
                 <h3 className="font-display text-[21px] font-semibold leading-snug">{s.title}</h3>

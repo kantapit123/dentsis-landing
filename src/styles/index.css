@@ -18,7 +18,7 @@
     text-wrap: balance;
   }
   :focus-visible {
-    outline: 2px solid theme('colors.blue.DEFAULT');
+    outline: 2px solid theme('colors.brand.DEFAULT');
     outline-offset: 3px;
     border-radius: 4px;
   }
@@ -43,7 +43,7 @@
     @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-[15px] font-semibold transition-colors duration-150;
   }
   .btn-primary {
-    @apply btn bg-blue text-white hover:bg-blue-deep;
+    @apply btn bg-brand text-white hover:bg-brand-deep;
   }
   .btn-ghost {
     @apply btn border border-rule bg-card text-ink hover:border-ink;

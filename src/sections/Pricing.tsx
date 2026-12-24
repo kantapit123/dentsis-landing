@@ -31,7 +31,7 @@ export default function Pricing({ t }: { t: Translations['pricing'] }) {
                     <span className="font-display text-[30px] font-bold leading-[44px]">{t.custom}</span>
                   )}
                 </p>
-                <a href="#contact" className={hot ? 'btn bg-blue text-white hover:bg-white hover:text-ink' : 'btn-ghost'}>
+                <a href="#contact" className={hot ? 'btn bg-brand text-white hover:bg-white hover:text-ink' : 'btn-ghost'}>
                   {p.price ? t.cta : t.ctaSales}
                 </a>
                 <ul className={`flex flex-col gap-2.5 border-t pt-6 text-[14.5px] ${hot ? 'border-night-rule' : 'border-rule'}`}>

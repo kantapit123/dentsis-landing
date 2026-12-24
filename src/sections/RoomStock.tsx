@@ -2,7 +2,7 @@ import type { Translations } from '../content/translations'
 import { Check, SectionHead } from '../components/ui'
 
 const toneCls: Record<string, string> = {
-  blue: 'bg-blue-wash text-blue-deep',
+  blue: 'bg-brand-wash text-brand-deep',
   amber: 'bg-amber-wash text-amber-ink',
   mint: 'bg-mint-wash text-mint-ink',
 }
