@@ -18,6 +18,30 @@ export interface Item {
   expiring?: boolean
 }
 
+export interface Patient {
+  id: number
+  dn: string
+  name: string
+  phone: string
+  /** Index into the treatments, newest first */
+  visits: number[]
+}
+export interface Entry {
+  id: number
+  doc: number
+  what: number
+  amount: number
+  cash: boolean
+}
+export interface Request {
+  id: number
+  who: number
+  kind: number
+  days: number
+  left: number
+  answer: 'yes' | 'no' | null
+}
+
 export const OPEN = 11 * 60
 export const ROWS = 14 // 11:00–18:00
 export const LUNCH = [2, 3]
@@ -71,3 +95,27 @@ export const clock = (row: number) => {
   const t = OPEN + row * 30
   return `${Math.floor(t / 60)}:${t % 60 ? '30' : '00'}`
 }
+
+export const patients = (names: string[]): Patient[] =>
+  names.map((name, i) => ({ id: i, dn: `DN${1204 + i * 17}`, name, phone: `08x-xxx-${2140 + i * 731}`, visits: [[0, 3], [1, 0, 3], [4, 2], [2, 1], [5, 3], [3], [6, 6, 3], [6, 0]][i] }))
+
+export const entries = (): Entry[] =>
+  (
+    [
+      [0, 0, 1200, false],
+      [1, 2, 6500, false],
+      [2, 3, 300, true],
+      [0, 1, 1500, true],
+    ] as const
+  ).map(([doc, what, amount, cash], id) => ({ id, doc, what, amount, cash }))
+
+export const requests = (): Request[] => [
+  { id: 0, who: 1, kind: 0, days: 2, left: 6, answer: null },
+  { id: 1, who: 3, kind: 1, days: 1, left: 28, answer: null },
+]
+/** Minutes after midnight each person clocked in; null = not yet. Work starts at 10:30. */
+export const CLOCKED: (number | null)[] = [618, 625, 641, null]
+export const START_WORK = 630
+
+/** Sample rule: dentists earn half of the treatment fee. */
+export const DF = 0.5

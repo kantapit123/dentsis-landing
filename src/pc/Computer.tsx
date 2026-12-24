@@ -4,7 +4,7 @@ import { SectionHead } from '../components/ui'
 import { Face } from '../brand/Face'
 import Bin, { Sheet } from './Bin'
 import Clinic, { type Page } from './Clinic'
-import { bookings, stock } from './clinic-data'
+import { bookings, entries, patients, requests, stock } from './clinic-data'
 import { Icon } from './Icon'
 
 type T = Copy['pc']
@@ -91,6 +91,10 @@ export default function Computer({ t }: { t: T }) {
   const [page, setPage] = useState<Page>('schedule')
   const [list, setList] = useState(() => bookings(t.app.patients))
   const [items, setItems] = useState(() => stock(t.app.products))
+  const [people, setPeople] = useState(() => patients(t.app.patients))
+  const [money, setMoney] = useState(entries)
+  const [asks, setAsks] = useState(requests)
+  const [forWho, setForWho] = useState('')
   const [files, setFiles] = useState(() => t.bin.files.map((_, i) => i))
   const [done, setDone] = useState<number[]>([0])
   const [now, setNow] = useState('')
@@ -136,7 +140,7 @@ export default function Computer({ t }: { t: T }) {
               </ul>
 
               <Window id="clinic" title={t.address} win={wins.clinic} z={order.indexOf('clinic') + 1} t={t} act={act}>
-                <Clinic t={t.app} s={{ page, setPage, list, setList, items, setItems }} />
+                <Clinic t={t.app} s={{ page, setPage, list, setList, items, setItems, patients: people, setPatients: setPeople, entries: money, setEntries: setMoney, requests: asks, setRequests: setAsks, forWho, setForWho }} />
               </Window>
               <Window id="todo" title={t.todo.name} win={wins.todo} z={order.indexOf('todo') + 1} t={t} act={act}>
                 <ul className="flex h-full flex-col gap-1 bg-[#FFFAEB] p-4 text-ink">

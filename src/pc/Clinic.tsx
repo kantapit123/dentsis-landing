@@ -3,7 +3,9 @@ import type { Copy } from '../content/copy'
 import { Wordmark } from '../brand/Face'
 import { baht } from '../components/format'
 import { Icon, type IconName } from './Icon'
-import { clock, LUNCH, MONTHS, ROWS, type Booking, type Item, type Status } from './clinic-data'
+import { chip, DOTS, Head, plain, primary, Sheet } from './parts'
+import { Income, Patients, Staff } from './Pages'
+import { clock, LUNCH, MONTHS, ROWS, type Booking, type Entry, type Item, type Patient, type Request, type Status } from './clinic-data'
 
 type T = Copy['pc']['app']
 export type Page = 'schedule' | 'month' | 'stock' | 'patients' | 'income' | 'staff'
@@ -16,46 +18,12 @@ const NAV: [Page, IconName][] = [
   ['stock', 'box'],
   ['staff', 'id'],
 ]
-const DOTS = ['bg-[#0ea5e9]', 'bg-[#a855f7]', 'bg-[#22c55e]']
 const EDGE = ['border-l-[#0ea5e9]', 'border-l-[#a855f7]', 'border-l-[#22c55e]']
 const TONE: Record<Status, string> = { wait: 'bg-[#FFF7DB] text-[#7A4B00]', ok: 'bg-[#E6F2FF] text-[#17457A]', in: 'bg-[#F0E9FF] text-[#4C2A8C]' }
 
-const chip = (on: boolean) => `min-h-9 whitespace-nowrap rounded-full border px-3.5 text-[14px] font-medium transition-colors ${on ? 'border-teal/40 bg-teal-wash text-teal' : 'border-rule bg-white hover:border-teal/50'}`
-const primary = 'inline-flex min-h-10 items-center justify-center gap-1.5 rounded-xl bg-teal px-4 text-[15px] font-semibold text-white hover:bg-teal-deep disabled:opacity-40'
-const plain = 'inline-flex min-h-10 items-center justify-center rounded-xl border border-rule bg-white px-4 text-[15px] font-semibold hover:border-teal'
-
-function Head({ title, sub }: { title: string; sub: string }) {
-  return (
-    <div className="flex items-center gap-3">
-      <span className="h-10 w-1 rounded-full bg-teal" />
-      <div>
-        <p className="text-[20px] font-bold leading-tight">{title}</p>
-        <p className="num text-[14px] text-ink-2">{sub}</p>
-      </div>
-    </div>
-  )
-}
-
-/** A small sheet over the current page of the clinic app. */
-function Sheet({ title, onClose, close, children }: { title: string; onClose: () => void; close: string; children: React.ReactNode }) {
-  return (
-    <div className="absolute inset-0 z-20 grid place-items-center bg-teal-deep/35 p-4" onClick={(e) => e.target === e.currentTarget && onClose()}>
-      <div role="dialog" aria-label={title} className="max-h-full w-full max-w-[340px] overflow-y-auto rounded-2xl bg-white p-5 shadow-xl">
-        <div className="flex items-start justify-between gap-3">
-          <p className="text-[18px] font-bold leading-snug">{title}</p>
-          <button type="button" onClick={onClose} aria-label={close} className="-mr-2 -mt-1 grid h-9 w-9 place-items-center rounded-lg hover:bg-teal-wash">
-            <Icon name="close" className="h-4 w-4" />
-          </button>
-        </div>
-        {children}
-      </div>
-    </div>
-  )
-}
-
-function Schedule({ t, list, setList }: { t: T; list: Booking[]; setList: Dispatch<SetStateAction<Booking[]>> }) {
+function Schedule({ t, list, setList, forWho, clearFor }: { t: T; list: Booking[]; setList: Dispatch<SetStateAction<Booking[]>>; forWho: string; clearFor: () => void }) {
   const [slot, setSlot] = useState<{ doc: number; at: number } | null>(null)
-  const [who, setWho] = useState('')
+  const [who, setWho] = useState(forWho)
   const [what, setWhat] = useState(0)
   const [openId, setOpenId] = useState<number | null>(null)
   const [only, setOnly] = useState<number | null>(null)
@@ -72,11 +40,13 @@ function Schedule({ t, list, setList }: { t: T; list: Booking[]; setList: Dispat
     setList((l) => [...l, { id: Date.now(), ...slot, len: 1, who: who.trim(), what, status: 'wait' }])
     setSlot(null)
     setWho('')
+    clearFor()
   }
 
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-3">
       <Head title={t.pages.schedule} sub={t.bookings.replace('{n}', String(list.length)).replace('{w}', String(waiting))} />
+      {forWho && <p className="rounded-xl bg-teal px-4 py-2.5 text-[15px] font-semibold text-white">{t.pickSlot.replace('{p}', forWho)}</p>}
       <div className="flex gap-2 overflow-x-auto pb-0.5">
         <button type="button" className={chip(only === null)} aria-pressed={only === null} onClick={() => setOnly(null)}>
           {t.everyone}
@@ -300,6 +270,15 @@ export interface ClinicState {
   setList: Dispatch<SetStateAction<Booking[]>>
   items: Item[]
   setItems: Dispatch<SetStateAction<Item[]>>
+  patients: Patient[]
+  setPatients: Dispatch<SetStateAction<Patient[]>>
+  entries: Entry[]
+  setEntries: Dispatch<SetStateAction<Entry[]>>
+  requests: Request[]
+  setRequests: Dispatch<SetStateAction<Request[]>>
+  /** Patient picked for a new booking */
+  forWho: string
+  setForWho: (name: string) => void
 }
 
 /** A small working copy of the clinic app. Everything lives in this tab: nothing is sent or saved. */
@@ -309,25 +288,30 @@ export default function Clinic({ t, s }: { t: T; s: ClinicState }) {
       <nav aria-label={t.menu} className="flex shrink-0 gap-1 border-rule bg-white max-sm:justify-around max-sm:border-t max-sm:px-1 max-sm:py-1.5 sm:w-[64px] sm:flex-col sm:border-r sm:p-2 lg:w-[196px]">
         <Wordmark className="mx-2 mb-3 mt-2 hidden h-7 w-auto self-start lg:block" />
         {NAV.map(([p, icon]) => (
-          <button key={p} type="button" onClick={() => s.setPage(p)} aria-current={s.page === p ? 'page' : undefined} aria-label={t.pages[p]} title={t.pages[p]} className={`flex h-11 items-center gap-3 rounded-xl px-3 text-left text-[15px] font-medium max-lg:justify-center max-sm:min-w-0 max-sm:flex-1 max-sm:px-0 ${s.page === p ? 'bg-teal-wash text-teal' : 'hover:bg-teal-wash/60'}`}>
+          <button key={p} type="button" onClick={() => s.setPage(p)} aria-current={s.page === p ? 'page' : undefined} aria-label={t.pages[p]} title={t.pages[p]} className={`flex h-11 items-center gap-3 rounded-xl px-3 text-left text-[15px] font-medium max-lg:justify-center max-sm:h-[52px] max-sm:min-w-0 max-sm:flex-1 max-sm:flex-col max-sm:justify-center max-sm:gap-1.5 max-sm:px-0 ${s.page === p ? 'bg-teal-wash text-teal' : 'hover:bg-teal-wash/60'}`}>
             <Icon name={icon} />
             <span className="hidden truncate lg:inline">{t.pages[p]}</span>
+            <span className="w-full truncate text-center text-[12px] leading-none sm:hidden">{t.tabs[p]}</span>
           </button>
         ))}
       </nav>
       <div className="relative flex min-h-0 min-w-0 flex-1 flex-col p-3 sm:p-5">
-        {s.page === 'schedule' && <Schedule t={t} list={s.list} setList={s.setList} />}
+        {s.page === 'schedule' && <Schedule t={t} list={s.list} setList={s.setList} forWho={s.forWho} clearFor={() => s.setForWho('')} />}
         {s.page === 'stock' && <Stock t={t} items={s.items} setItems={s.setItems} />}
         {s.page === 'month' && <Month t={t} />}
-        {(s.page === 'patients' || s.page === 'income' || s.page === 'staff') && (
-          <div className="grid flex-1 place-content-center justify-items-center gap-4 text-center">
-            <p className="text-[22px] font-bold">{t.pages[s.page]}</p>
-            <p className="max-w-[24rem] text-[16px] text-ink-2">{t.inDemo}</p>
-            <a href="#contact" className={primary}>
-              {t.askDemo}
-            </a>
-          </div>
+        {s.page === 'patients' && (
+          <Patients
+            t={t}
+            list={s.patients}
+            setList={s.setPatients}
+            onBook={(name) => {
+              s.setForWho(name)
+              s.setPage('schedule')
+            }}
+          />
         )}
+        {s.page === 'income' && <Income t={t} list={s.entries} setList={s.setEntries} />}
+        {s.page === 'staff' && <Staff t={t} list={s.requests} setList={s.setRequests} />}
       </div>
     </div>
   )

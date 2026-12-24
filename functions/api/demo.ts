@@ -26,9 +26,15 @@ export async function onRequestPost({ request, env }: { request: Request; env: E
   if (!env.LEAD_WEBHOOK_URL) return reply(503, false)
 
   const text = [`ขอนัดเดโม Dentsis`, `ชื่อ: ${name}`, `โทร: ${phone}`, `คลินิก: ${clinic}`, `จำนวนหมอ: ${clean(body.dentists, 10) || '-'}`, `ข้อความ: ${clean(body.message, 1000) || '-'}`].join('\n')
+  // "text" is read by Slack and Google Chat, "content" by Discord
+  const post = () => fetch(env.LEAD_WEBHOOK_URL!, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text, content: text, allowed_mentions: { parse: [] } }) })
   try {
-    // "text" is read by Slack and Google Chat, "content" by Discord
-    const res = await fetch(env.LEAD_WEBHOOK_URL, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text, content: text, allowed_mentions: { parse: [] } }) })
+    let res = await post()
+    if (res.status === 429) {
+      await new Promise((r) => setTimeout(r, 1500))
+      res = await post()
+    }
+    if (!res.ok) console.error('demo webhook answered', res.status)
     return reply(res.ok ? 200 : 502, res.ok)
   } catch {
     return reply(502, false)
