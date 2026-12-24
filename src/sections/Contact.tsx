@@ -1,150 +1,108 @@
-import { useState, FormEvent } from 'react'
-import { Translations } from '../content/translations'
+import { useState, type FormEvent } from 'react'
+import type { Copy } from '../content/copy'
+import { Dee } from '../brand/Face'
 
-interface ContactProps {
-  t: Translations['contact']
-}
+const DENTISTS = ['1', '2–3', '4–6', '7+']
+const REQUIRED = ['name', 'phone', 'clinic'] as const
+type Required = (typeof REQUIRED)[number]
+const EMPTY = { name: '', phone: '', clinic: '', dentists: '', message: '', website: '' }
 
-export default function Contact({ t }: ContactProps) {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    phone: '',
-    clinic: '',
-    message: '',
-  })
-  const [isSubmitting, setIsSubmitting] = useState(false)
-  const [isSuccess, setIsSuccess] = useState(false)
+/** It only says "sent" when the server took the request. */
+export default function Contact({ t }: { t: Copy['contact'] }) {
+  const [data, setData] = useState(EMPTY)
+  const [missing, setMissing] = useState<Required[]>([])
+  const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'failed'>('idle')
 
-  const handleSubmit = async (e: FormEvent) => {
+  const set = (k: keyof typeof EMPTY) => (e: { target: { value: string } }) => {
+    const value = e.target.value
+    setData((d) => ({ ...d, [k]: value }))
+    setMissing((m) => m.filter((x) => x !== k))
+  }
+
+  const submit = async (e: FormEvent) => {
     e.preventDefault()
-    setIsSubmitting(true)
-
-    // Simulate API call
-    await new Promise(resolve => setTimeout(resolve, 1500))
-
-    setIsSubmitting(false)
-    setIsSuccess(true)
-
-    // Reset form after 3 seconds
-    setTimeout(() => {
-      setIsSuccess(false)
-      setFormData({ name: '', email: '', phone: '', clinic: '', message: '' })
-    }, 3000)
+    const gaps = REQUIRED.filter((k) => !data[k].trim())
+    setMissing(gaps)
+    if (gaps.length) {
+      document.getElementById(`c-${gaps[0]}`)?.focus()
+      return
+    }
+    setState('sending')
+    try {
+      const res = await fetch('/api/demo', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) })
+      const reply = (await res.json()) as { ok?: boolean }
+      setState(res.ok && reply.ok ? 'sent' : 'failed')
+    } catch {
+      setState('failed')
+    }
   }
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setFormData(prev => ({ ...prev, [e.target.name]: e.target.value }))
-  }
+  const box = 'w-full rounded-2xl border-2 border-transparent bg-white px-5 text-[18px] text-ink outline-none transition-shadow focus:shadow-[0_0_0_4px_rgba(255,255,255,.45)]'
+  const field = (k: Required, type: string, autoComplete: string) => (
+    <div>
+      <label htmlFor={`c-${k}`} className="mb-2 block text-[17px] font-semibold">
+        {t[k]}
+      </label>
+      <input id={`c-${k}`} name={k} type={type} autoComplete={autoComplete} maxLength={120} value={data[k]} onChange={set(k)} className={`${box} h-14`} aria-required="true" aria-invalid={missing.includes(k)} aria-describedby={missing.includes(k) ? `c-${k}-e` : undefined} />
+      {missing.includes(k) && (
+        <p id={`c-${k}-e`} className="mt-1.5 text-[16px] font-semibold">
+          {t.required}
+        </p>
+      )}
+    </div>
+  )
 
   return (
-    <section id="contact" className="py-20 bg-dentsis-surface">
-      <div className="container-custom">
-        <div className="text-center mb-16">
-          <h2 className="section-title">{t.title}</h2>
-          <p className="section-subtitle">{t.subtitle}</p>
+    <section id="contact" className="overflow-hidden bg-teal text-white">
+      <div className="wrap grid gap-14 py-24 lg:grid-cols-2 lg:gap-20 lg:py-36">
+        <div className="flex flex-col justify-between gap-10">
+          <div>
+            <h2 className="font-display text-[clamp(2.6rem,6.2vw,5.4rem)] font-bold leading-[1.18] tracking-[-0.02em] whitespace-pre-line">{t.title}</h2>
+            <p className="mt-5 max-w-[30rem] text-[19px] leading-[1.7] text-[#DDEFEE]">{t.lede}</p>
+          </div>
+          <Dee className="h-48 w-auto self-start sm:h-64 lg:h-[360px]" />
         </div>
 
-        <div className="max-w-2xl mx-auto">
-          {isSuccess ? (
-            <div className="card text-center py-12">
-              <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-dentsis-accent/20 text-dentsis-accent mb-4">
-                <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M5 13l4 4L19 7"
-                  />
-                </svg>
+        {state === 'sent' ? (
+          <div className="flex flex-col justify-center" role="status">
+            <p className="font-display text-[clamp(2rem,4vw,3.4rem)] font-bold leading-[1.25]">{t.success}</p>
+            <p className="mt-3 text-[20px] text-[#DDEFEE]">{t.successBody}</p>
+          </div>
+        ) : (
+          <form onSubmit={submit} noValidate className="flex flex-col gap-6">
+            {field('name', 'text', 'name')}
+            {field('phone', 'tel', 'tel')}
+            {field('clinic', 'text', 'organization')}
+            <fieldset>
+              <legend className="mb-2 text-[17px] font-semibold">{t.dentists}</legend>
+              <div className="flex flex-wrap gap-2.5">
+                {DENTISTS.map((d) => (
+                  <label key={d} className={`num grid h-14 min-w-[72px] cursor-pointer place-items-center rounded-2xl border-2 px-4 text-[18px] font-semibold transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-4 has-[:focus-visible]:outline-white/50 ${data.dentists === d ? 'border-white bg-white text-teal-deep' : 'border-white/45 hover:border-white'}`}>
+                    <input type="radio" name="dentists" value={d} checked={data.dentists === d} onChange={set('dentists')} className="sr-only" />
+                    {d}
+                  </label>
+                ))}
               </div>
-              <h3 className="text-2xl font-semibold text-dentsis-text mb-2">
-                {t.form.success}
-              </h3>
+            </fieldset>
+            <div>
+              <label htmlFor="c-message" className="mb-2 block text-[17px] font-semibold">
+                {t.message}
+              </label>
+              <textarea id="c-message" rows={3} maxLength={1000} value={data.message} onChange={set('message')} className={`${box} py-4`} />
             </div>
-          ) : (
-            <form onSubmit={handleSubmit} className="card">
-              <div className="grid md:grid-cols-2 gap-6 mb-6">
-                <div>
-                  <label className="block text-sm font-medium text-dentsis-text mb-2">
-                    {t.form.name} *
-                  </label>
-                  <input
-                    type="text"
-                    name="name"
-                    value={formData.name}
-                    onChange={handleChange}
-                    required
-                    className="w-full px-4 py-3 rounded-lg border border-dentsis-border focus:outline-none focus:ring-2 focus:ring-dentsis-primary focus:border-transparent"
-                  />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-dentsis-text mb-2">
-                    {t.form.email} *
-                  </label>
-                  <input
-                    type="email"
-                    name="email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    required
-                    className="w-full px-4 py-3 rounded-lg border border-dentsis-border focus:outline-none focus:ring-2 focus:ring-dentsis-primary focus:border-transparent"
-                  />
-                </div>
-              </div>
-
-              <div className="grid md:grid-cols-2 gap-6 mb-6">
-                <div>
-                  <label className="block text-sm font-medium text-dentsis-text mb-2">
-                    {t.form.phone} *
-                  </label>
-                  <input
-                    type="tel"
-                    name="phone"
-                    value={formData.phone}
-                    onChange={handleChange}
-                    required
-                    className="w-full px-4 py-3 rounded-lg border border-dentsis-border focus:outline-none focus:ring-2 focus:ring-dentsis-primary focus:border-transparent"
-                  />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-dentsis-text mb-2">
-                    {t.form.clinic} *
-                  </label>
-                  <input
-                    type="text"
-                    name="clinic"
-                    value={formData.clinic}
-                    onChange={handleChange}
-                    required
-                    className="w-full px-4 py-3 rounded-lg border border-dentsis-border focus:outline-none focus:ring-2 focus:ring-dentsis-primary focus:border-transparent"
-                  />
-                </div>
-              </div>
-
-              <div className="mb-6">
-                <label className="block text-sm font-medium text-dentsis-text mb-2">
-                  {t.form.message}
-                </label>
-                <textarea
-                  name="message"
-                  value={formData.message}
-                  onChange={handleChange}
-                  rows={4}
-                  className="w-full px-4 py-3 rounded-lg border border-dentsis-border focus:outline-none focus:ring-2 focus:ring-dentsis-primary focus:border-transparent resize-none"
-                ></textarea>
-              </div>
-
-              <button
-                type="submit"
-                disabled={isSubmitting}
-                className="btn-primary w-full text-lg disabled:opacity-50 disabled:cursor-not-allowed"
-              >
-                {isSubmitting ? t.form.submitting : t.form.submit}
-              </button>
-            </form>
-          )}
-        </div>
+            {/* Honeypot: people never see it, bots fill it in */}
+            <input type="text" name="website" tabIndex={-1} autoComplete="off" value={data.website} onChange={set('website')} className="hidden" aria-hidden="true" />
+            {state === 'failed' && (
+              <p role="alert" className="rounded-2xl bg-teal-deep p-5 text-[17px] font-semibold">
+                {t.failed}
+              </p>
+            )}
+            <button type="submit" disabled={state === 'sending'} className="btn !h-16 bg-white !text-[20px] text-teal-deep hover:bg-teal-soft disabled:opacity-70">
+              {state === 'sending' ? t.sending : t.submit}
+            </button>
+            <p className="text-[16px] text-[#DDEFEE]">{t.privacy}</p>
+          </form>
+        )}
       </div>
     </section>
   )

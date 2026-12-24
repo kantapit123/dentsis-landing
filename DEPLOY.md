@@ -240,3 +240,13 @@ For this landing page, the **free tier is sufficient**.
 ---
 
 **Ready to deploy?** Start with Method 1 (Direct Upload) for quick testing, then switch to Method 2 (Git Integration) for production! 🚀
+
+## Demo request form
+
+The form posts to `/api/demo` (`functions/api/demo.ts`, a Cloudflare Pages Function). It passes the request on to a webhook.
+
+1. In Discord: the channel's settings → Integrations → Webhooks → New Webhook → Copy Webhook URL. Use a private channel: requests hold names and phone numbers. (Slack and Google Chat webhooks work too.)
+2. In Cloudflare: Pages project → Settings → Variables and Secrets → add the secret `LEAD_WEBHOOK_URL` for Production (and Preview, to test there). Anyone with this URL can post to the channel, so keep it out of git and chats.
+3. Redeploy, then send one test request from the site.
+
+Until the secret is set, the form tells visitors that the request did not send.
