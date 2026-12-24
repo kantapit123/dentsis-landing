@@ -1,13 +1,13 @@
 import { useState, type FormEvent } from 'react'
 import type { Copy } from '../content/copy'
-import { Face } from '../brand/Face'
+import { Dee } from '../brand/Face'
 
 const DENTISTS = ['1', '2–3', '4–6', '7+']
 const REQUIRED = ['name', 'phone', 'clinic'] as const
 type Required = (typeof REQUIRED)[number]
 const EMPTY = { name: '', phone: '', clinic: '', dentists: '', message: '', website: '' }
 
-/** The face smiles wider with every field. It only says "sent" when the server took the request. */
+/** It only says "sent" when the server took the request. */
 export default function Contact({ t }: { t: Copy['contact'] }) {
   const [data, setData] = useState(EMPTY)
   const [missing, setMissing] = useState<Required[]>([])
@@ -18,8 +18,6 @@ export default function Contact({ t }: { t: Copy['contact'] }) {
     setData((d) => ({ ...d, [k]: value }))
     setMissing((m) => m.filter((x) => x !== k))
   }
-  const done = [data.name, data.phone, data.clinic, data.dentists].filter((v) => v.trim()).length
-  const open = state === 'sent' ? 1 : 0.22 + done * 0.17
 
   const submit = async (e: FormEvent) => {
     e.preventDefault()
@@ -59,10 +57,10 @@ export default function Contact({ t }: { t: Copy['contact'] }) {
       <div className="wrap grid gap-14 py-24 lg:grid-cols-2 lg:gap-20 lg:py-36">
         <div className="flex flex-col justify-between gap-10">
           <div>
-            <h2 className="font-display text-[clamp(2.6rem,6.2vw,5.4rem)] font-bold leading-[1.18] tracking-[-0.02em]">{t.title}</h2>
+            <h2 className="font-display text-[clamp(2.6rem,6.2vw,5.4rem)] font-bold leading-[1.18] tracking-[-0.02em] whitespace-pre-line">{t.title}</h2>
             <p className="mt-5 max-w-[30rem] text-[19px] leading-[1.7] text-[#DDEFEE]">{t.lede}</p>
           </div>
-          <Face name="sun" onDark open={open} className={`h-44 w-44 sm:h-64 sm:w-64 lg:h-[340px] lg:w-[340px] ${state === 'sent' ? 'cheer' : ''}`} />
+          <Dee className="h-48 w-auto self-start sm:h-64 lg:h-[360px]" />
         </div>
 
         {state === 'sent' ? (

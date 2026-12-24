@@ -1,13 +1,12 @@
 import { useState } from 'react'
 import type { Copy } from '../content/copy'
-import { Face } from '../brand/Face'
 import { SectionHead } from '../components/ui'
 import { baht } from '../components/format'
 import { useCount } from '../lib/motion'
 
 const GUARANTEES = [2000, 3000, 4000]
 
-/** The coin smiles wider the more the dentist takes home. */
+/** A working example of the clinic's own fee rules. */
 export default function Fees({ t, sample }: { t: Copy['df']; sample: string }) {
   const [rate, setRate] = useState(40)
   const [withMed, setWithMed] = useState(false)
@@ -18,7 +17,6 @@ export default function Fees({ t, sample }: { t: Copy['df']; sample: string }) {
   const topUp = Math.max(0, guarantee - fee)
   const payout = fee + topUp
   const shown = useCount(payout)
-  const open = Math.min(1, Math.max(0, (payout - 2000) / 2300))
 
   const seg = (on: boolean) => `min-h-11 rounded-full px-4 text-[16px] font-semibold transition-colors ${on ? 'bg-teal text-white' : 'hover:bg-teal-wash'}`
 
@@ -27,12 +25,10 @@ export default function Fees({ t, sample }: { t: Copy['df']; sample: string }) {
       <div className="wrap grid gap-14 py-24 lg:grid-cols-2 lg:items-center lg:gap-20 lg:py-36">
         <div className="flex flex-col gap-10">
           <SectionHead title={t.title} lede={t.lede} />
-          <div className="flex items-end gap-6">
-            <Face name="coin" open={open} className="h-28 w-28 shrink-0 sm:h-44 sm:w-44" />
-            <div className="pb-2" aria-live="polite">
-              <p className="text-[17px] font-semibold">{t.payout}</p>
-              <p className="num font-display text-[clamp(3.2rem,7.5vw,6.2rem)] font-bold leading-[1.05] tracking-[-0.04em] text-teal">฿{baht(shown)}</p>
-            </div>
+          <div aria-live="polite">
+            <p className="text-[18px] font-semibold">{t.payout}</p>
+            <p className="num font-display text-[clamp(3.6rem,9vw,7.4rem)] font-bold leading-[1.05] tracking-[-0.03em] text-teal">฿{baht(shown)}</p>
+            <p className="num mt-2 text-[18px]">{t.split.replace('{d}', String(rate)).replace('{c}', String(100 - rate))}</p>
           </div>
         </div>
 

@@ -1,6 +1,6 @@
 import { useRef, useState, type ReactNode } from 'react'
 import type { Copy } from '../content/copy'
-import { Face, type FaceName } from '../brand/Face'
+import { Face } from '../brand/Face'
 import { baht } from '../components/format'
 import { useCount, useScrollProgress } from '../lib/motion'
 import { Check } from '../components/ui'
@@ -15,7 +15,6 @@ const SKY = [
   'linear-gradient(#1D4C63, #E08E73)',
   'linear-gradient(#042426, #0B4A4D)',
 ]
-const FACES: FaceName[] = ['clock', 'calendar', 'box', 'coin', 'bag', 'chat']
 const DARK_FROM = 4 // evening and night use white text
 
 const minutes = (hhmm: string) => {
@@ -225,15 +224,12 @@ export default function Day({ t, sample, onTone }: { t: T; sample: string; onTon
                 ))}
               </ol>
             </div>
-            <div className="relative mx-auto h-[330px] w-full max-w-[440px] lg:h-[460px]" role="group" aria-label={sample}>
+            <div className="relative mx-auto h-[330px] w-full max-w-[440px] lg:h-[400px]" role="group" aria-label={sample}>
               {panels.map((panel, i) => (
                 <div
                   key={i}
-                  className={`absolute inset-x-0 top-[46px] transition-all duration-700 ease-[cubic-bezier(.2,.9,.25,1)] lg:top-[84px] ${i === step ? 'opacity-100' : `pointer-events-none opacity-0 ${i < step ? '-translate-y-24 -rotate-6' : 'translate-y-32 rotate-6'}`}`}
+                  className={`absolute inset-x-0 top-0 sm:top-6 transition-all duration-700 ease-[cubic-bezier(.2,.9,.25,1)] lg:top-6 ${i === step ? 'opacity-100' : `pointer-events-none opacity-0 ${i < step ? '-translate-y-24 -rotate-6' : 'translate-y-32 rotate-6'}`}`}
                 >
-                  <span className={`absolute -top-[60px] right-6 block h-[68px] w-[68px] short:!-top-[42px] short:right-16 short:!h-[50px] short:!w-[50px] transition-transform delay-200 duration-500 lg:-top-[102px] lg:h-[112px] lg:w-[112px] ${i === step ? '' : 'translate-y-20'}`}>
-                    <Face name={FACES[i]} onDark={i >= DARK_FROM} className="h-full w-full" />
-                  </span>
                   <div className="relative max-lg:origin-top max-lg:scale-[.86] short:!scale-[.76] tiny:!scale-[.6]">{panel}</div>
                 </div>
               ))}

@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
 import { copy, type Language } from './content/copy'
 import Header from './sections/Header'
-import Hero, { Parade } from './sections/Hero'
+import Hero, { Facts } from './sections/Hero'
 import Day, { type Tone } from './sections/Day'
+import Screens from './sections/Screens'
 import Fees from './sections/Fees'
 import AskAi from './sections/AskAi'
 import More from './sections/More'
@@ -25,8 +26,9 @@ export default function App() {
       <Header language={language} setLanguage={setLanguage} t={t.nav} sky={sky} />
       <main>
         <Hero t={t.hero} />
-        <Parade t={t.parade} />
+        <Facts t={t.facts} />
         <Day t={t.day} sample={t.sample} onTone={setSky} />
+        <Screens t={t.screens} />
         <Fees t={t.df} sample={t.sample} />
         <AskAi t={t.ai} />
         <More t={t.more} />

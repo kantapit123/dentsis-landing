@@ -3,16 +3,29 @@ export type Language = 'th' | 'en'
 const th = {
   nav: { day: 'หนึ่งวัน', df: 'ค่ามือหมอ', ai: 'ถาม AI', more: 'ฟีเจอร์', pricing: 'แพ็กเกจ', faq: 'คำถาม', cta: 'นัดดูเดโม', menu: 'เมนู', close: 'ปิด' },
   hero: {
-    title: ['ให้คลินิกยิ้มได้', 'ตั้งแต่เปิดจนปิด'],
+    title: ['งานหลังบ้านคลินิก', 'เราขออาสาดูแล'],
     lede: 'นัดหมาย การเงิน ค่ามือหมอ สต็อก และพนักงาน อยู่ในระบบเดียวที่ทำมาเพื่อคลินิกทำฟัน',
     primary: 'นัดดูเดโม 30 นาที',
     secondary: 'ดูหนึ่งวันในคลินิก',
   },
-  parade: ['นัดหมาย', 'การเงิน', 'สต็อก', 'พนักงาน', 'LINE และ AI', 'ลงเวลา'],
+  facts: [
+    { title: 'ใช้งานจริงในคลินิกทุกวัน', body: 'พัฒนาคู่กับทีมหน้างาน ความเห็นที่ส่งจากในระบบมีคนอ่านทุกเรื่อง' },
+    { title: 'แยกสิทธิ์ตามหน้าที่', body: 'เจ้าของ พนักงาน และหมอ เห็นเฉพาะข้อมูลที่งานของตัวเองต้องใช้' },
+    { title: 'ข้อมูลเป็นของคลินิก', body: 'ถ้าเลิกใช้ เราส่งข้อมูลทั้งหมดคืนให้ครบ' },
+  ],
+  screens: {
+    title: 'หน้าจอจริงที่ทีมคุณจะได้ใช้',
+    lede: 'ไม่ใช่ภาพวาด นี่คือหน้าจอที่เคาน์เตอร์และเจ้าของคลินิกเปิดทุกวัน',
+    note: 'ข้อมูลในภาพเป็นตัวอย่าง',
+    tabs: [
+      { name: 'ตารางนัด', caption: 'คิวของหมอทุกคนในวันเดียว แยกสีตามหมอ เห็นช่องว่างที่ยังลงนัดได้', alt: 'หน้าตารางนัดหมายรายวัน แยกคอลัมน์ตามหมอ' },
+      { name: 'สรุปเดือน', caption: 'รายรับ ส่วนของหมอ และส่วนของคลินิก รวมไว้หน้าเดียว', alt: 'หน้าสรุปรายเดือน แสดงรายรับ ส่วนของหมอ และส่วนของคลินิก' },
+      { name: 'สต็อก', caption: 'ของแต่ละอย่างเหลือเท่าไร อะไรใกล้หมดอายุ', alt: 'หน้ารายการสต็อก แสดงจำนวนคงเหลือและสถานะ' },
+    ],
+  },
   sample: 'ตัวอย่าง',
   day: {
     title: 'หนึ่งวันกับ Dentsis',
-    hint: 'เลื่อนลงเพื่อเดินเวลา',
     steps: [
       { time: '08:30', role: 'พนักงาน', title: 'ลงเวลาเข้างานใน LINE', body: 'ไม่ต้องซื้อเครื่องสแกนนิ้ว ใครยังไม่ลงเวลา ระบบส่งข้อความเตือนให้ก่อนถึงเวลางาน' },
       { time: '09:00', role: 'เคาน์เตอร์', title: 'เห็นคิวหมอทุกคนในหน้าเดียว', body: 'ลงนัด เลื่อนนัด หรือหาช่องว่างได้จากตารางเดียว รู้ทันทีว่าใครมาแล้วและใครยังไม่ยืนยัน' },
@@ -47,7 +60,7 @@ const th = {
     night: { name: 'Dentsis', title: 'สรุปสต็อกวันนี้', rows: ['ยาชาลิโดเคน 2% เหลือ 3 หลอด', 'ผ้าก๊อซ คาดว่าหมดใน 4 วัน'], foot: 'ต้องสั่ง 2 รายการ' },
   },
   df: {
-    title: 'ค่ามือหมอ\nลองปรับกฎดูเอง',
+    title: 'ค่ามือหมอ (DF)\nคิดตามกฎของคุณ',
     lede: 'แต่ละคลินิกคิดไม่เหมือนกัน ตั้งเปอร์เซ็นต์หรือยอดคงที่แยกตามหมอและประเภทการรักษาได้ จะรวมค่ายาหรือไม่ก็ได้',
     caseTitle: 'เคสของหมอปรางวันนี้',
     cases: [
@@ -57,14 +70,15 @@ const th = {
       { name: 'ตรวจฟัน', fee: 300, med: 0 },
     ],
     med: 'ค่ายา',
-    rate: 'เปอร์เซ็นต์ค่ามือ',
+    rate: 'หมอได้กี่เปอร์เซ็นต์',
     base: 'คิดจาก',
     baseFee: 'ค่ารักษา',
     baseTotal: 'รวมค่ายา',
-    guarantee: 'ประกันรายได้ต่อวัน',
-    total: 'ค่ามือตามกฎ',
-    topUp: 'เงินเติมเต็ม',
-    reached: 'ถึงประกันแล้ว',
+    guarantee: 'ประกันรายได้หมอต่อวัน',
+    split: 'หมอได้ {d}% คลินิกได้ {c}% ของยอดที่ใช้คิด',
+    total: 'ค่ามือที่คิดได้',
+    topUp: 'คลินิกเติมให้ถึงประกัน',
+    reached: 'ไม่ต้องเติม',
     payout: 'หมอได้รับวันนี้',
   },
   ai: {
@@ -89,7 +103,7 @@ const th = {
       { face: 'box', title: 'สต็อกรายห้อง', body: 'รู้ว่าของอยู่ห้องไหน หมดอายุเมื่อไร และถึงเวลาสั่งหรือยัง' },
       { face: 'coin', title: 'ค่าแล็บ เจ้าหนี้ รายจ่าย', body: 'เห็นยอดค้างจ่ายและวันครบกำหนด กดจ่ายทีละหลายรายการได้' },
       { face: 'calendar', title: 'คนไข้เลื่อนนัดไม่หลุด', body: 'รายชื่อคนที่ยังไม่ได้วันใหม่ และคนที่ครบรอบขูดหินปูน' },
-      { face: 'bag', title: 'ใครเห็นอะไร แยกตามหน้าที่', body: 'เจ้าของ พนักงาน และหมอ เห็นเฉพาะเมนูที่ต้องใช้' },
+      { face: 'bag', title: 'รายงานพร้อมใช้', body: 'รายงานรายวันและรายเดือน พิมพ์หรือส่งออกเป็น Excel ได้' },
     ],
   },
   pricing: {
@@ -116,7 +130,7 @@ const th = {
     ],
   },
   contact: {
-    title: 'มาดูของจริงกัน',
+    title: 'ให้เราช่วย\nเรื่องไหนดี',
     lede: 'บอกเราสั้นๆ แล้วเราจะติดต่อกลับเพื่อนัดเวลา ใช้เวลาคุยประมาณ 30 นาที',
     name: 'ชื่อ',
     phone: 'เบอร์โทร',
@@ -139,16 +153,29 @@ export type Copy = typeof th
 const en: Copy = {
   nav: { day: 'One day', df: 'Dentist fees', ai: 'Ask AI', more: 'Features', pricing: 'Pricing', faq: 'FAQ', cta: 'Book a demo', menu: 'Menu', close: 'Close' },
   hero: {
-    title: ['Keep your clinic', 'smiling all day'],
+    title: ['Clinic back office?', 'We volunteer.'],
     lede: 'Appointments, money, dentist fees, stock and staff, in one system built for dental clinics.',
     primary: 'Book a 30-minute demo',
     secondary: 'See a day at the clinic',
   },
-  parade: ['Appointments', 'Finance', 'Stock', 'Staff', 'LINE and AI', 'Clock-in'],
+  facts: [
+    { title: 'In daily use at a clinic', body: 'Built alongside the people at the front desk. Every comment sent from the app gets read.' },
+    { title: 'Access by role', body: 'Owners, staff and dentists only see what their own work needs.' },
+    { title: 'Your data stays yours', body: 'If you leave, we hand all of it back.' },
+  ],
+  screens: {
+    title: 'The screens your team will use',
+    lede: 'Not drawings. These are what the front desk and the owner open every day.',
+    note: 'sample data, Thai version shown',
+    tabs: [
+      { name: 'Schedule', caption: 'Every dentist’s queue for the day, colour by dentist, with free slots in view.', alt: 'Daily appointment page with one column per dentist' },
+      { name: 'Month', caption: 'Income, the dentists’ share and the clinic’s share on one page.', alt: 'Monthly summary page with income, dentist share and clinic share' },
+      { name: 'Stock', caption: 'How much is left of each item, and what is about to expire.', alt: 'Stock list page with quantities and status' },
+    ],
+  },
   sample: 'Example',
   day: {
     title: 'One day with Dentsis',
-    hint: 'Scroll to move the clock',
     steps: [
       { time: '08:30', role: 'Staff', title: 'Clock in from LINE', body: 'No fingerprint scanner to buy. Anyone who has not clocked in gets a reminder before their shift starts.' },
       { time: '09:00', role: 'Front desk', title: 'Every dentist’s day on one page', body: 'Book, move or find a free slot in one place. See at a glance who has arrived and who has not confirmed.' },
@@ -183,7 +210,7 @@ const en: Copy = {
     night: { name: 'Dentsis', title: 'Stock today', rows: ['Lidocaine 2%: 3 cartridges left', 'Gauze: runs out in about 4 days'], foot: '2 items to order' },
   },
   df: {
-    title: 'Dentist fees by your own rules',
+    title: 'Dentist fees (DF)\nby your own rules',
     lede: 'Every clinic counts differently. Set a percentage or a fixed amount per dentist and treatment type, with or without medicine.',
     caseTitle: 'Dr. Prang’s cases today',
     cases: [
@@ -193,14 +220,15 @@ const en: Copy = {
       { name: 'Check-up', fee: 300, med: 0 },
     ],
     med: 'medicine',
-    rate: 'Fee rate',
+    rate: 'Dentist’s percentage',
     base: 'Based on',
     baseFee: 'Treatment',
     baseTotal: 'With medicine',
     guarantee: 'Daily guarantee',
-    total: 'Fee by the rules',
-    topUp: 'Top-up',
-    reached: 'Guarantee met',
+    split: 'Dentist {d}%, clinic {c}% of the base amount',
+    total: 'Fee earned',
+    topUp: 'Clinic tops up',
+    reached: 'Not needed',
     payout: 'Dentist receives today',
   },
   ai: {
@@ -225,7 +253,7 @@ const en: Copy = {
       { face: 'box', title: 'Stock by room', body: 'Know which room it is in, when it expires and when to order.' },
       { face: 'coin', title: 'Labs, suppliers, expenses', body: 'See what is owed and when it is due, and pay several at once.' },
       { face: 'calendar', title: 'No lost patients', body: 'Who still needs a new date, and who is due for scaling.' },
-      { face: 'bag', title: 'The right view for each role', body: 'Owners, staff and dentists only see the menus they need.' },
+      { face: 'bag', title: 'Reports ready to go', body: 'Daily and monthly reports to print or export to Excel.' },
     ],
   },
   pricing: {
@@ -252,7 +280,7 @@ const en: Copy = {
     ],
   },
   contact: {
-    title: 'Come see it for real',
+    title: 'What can we\nhelp with?',
     lede: 'Tell us a little and we will call back to set a time. It takes about 30 minutes.',
     name: 'Name',
     phone: 'Phone',

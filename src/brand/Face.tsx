@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { useEyes } from '../lib/motion'
+import { useEyes, useWave } from '../lib/motion'
 import { LETTERS } from './letters'
 
 /**
@@ -35,28 +35,54 @@ function Eyes({ at, r, reach = 3, asleep, delay = 0 }: EyesProps) {
   )
 }
 
-export function Wordmark({ className, onDark, play }: { className?: string; onDark?: boolean; play?: boolean }) {
+/** The d raising its hand: the round stem waves from the elbow. At rest it is exactly the logo. */
+function Volunteer({ body, inside }: { body: string; inside: string }) {
+  const arm = useWave(78.5, 50)
+  return (
+    <>
+      <path fill={body} d="M69 50a9.5 9.5 0 0 1 19 0V81a9 9 0 0 1-9 9H41a33 33 0 1 1 28-50.5z" />
+      <path ref={arm} d="M78.5 50V13" fill="none" stroke={body} strokeWidth="19" strokeLinecap="round" />
+      <Eyes at={[[28.5, 49], [53.5, 49]]} r={7.5} reach={3.2} />
+      <path fill={inside} d={mouth(22, 61, 38, 20)} />
+    </>
+  )
+}
+
+export function Wordmark({ className, onDark, volunteer }: { className?: string; onDark?: boolean; volunteer?: boolean }) {
   const body = onDark ? '#fff' : TEAL
   const inside = onDark ? TEAL : '#fff'
   return (
     <svg viewBox="0 -79 332 81" className={`overflow-visible ${className ?? ''}`} aria-hidden="true">
-      <g className={play ? 'letter letter-d' : undefined}>
-        <g transform="translate(-7.2 -80.6) scale(.896)">
-          <path fill={body} d="M69 13a9.5 9.5 0 0 1 19 0V81a9 9 0 0 1-9 9H41a33 33 0 1 1 28-50.5z" />
-          <Eyes at={[[28.5, 49], [53.5, 49]]} r={7.5} reach={3.2} />
-          <path fill={inside} className={play ? 'grin' : undefined} d={mouth(22, 61, 38, 20)} />
-        </g>
+      <g transform="translate(-7.2 -80.6) scale(.896)">
+        {volunteer ? (
+          <Volunteer body={body} inside={inside} />
+        ) : (
+          <>
+            <path fill={body} d="M69 13a9.5 9.5 0 0 1 19 0V81a9 9 0 0 1-9 9H41a33 33 0 1 1 28-50.5z" />
+            <Eyes at={[[28.5, 49], [53.5, 49]]} r={7.5} reach={3.2} />
+            <path fill={inside} d={mouth(22, 61, 38, 20)} />
+          </>
+        )}
       </g>
       <g transform="translate(76.3 0)" fill={onDark ? '#fff' : INK}>
         {LETTERS.map((d, i) => (
-          <path key={i} d={d} className={play ? 'letter' : undefined} style={play ? { animationDelay: `${90 + i * 55}ms` } : undefined} />
+          <path key={i} d={d} />
         ))}
       </g>
     </svg>
   )
 }
 
-export type FaceName = 'calendar' | 'coin' | 'box' | 'bag' | 'chat' | 'clock' | 'sun'
+/** The volunteering d on its own, white on teal. */
+export function Dee({ className }: { className?: string }) {
+  return (
+    <svg viewBox="6 0 86 92" className={`overflow-visible ${className ?? ''}`} aria-hidden="true">
+      <Volunteer body="#fff" inside={TEAL} />
+    </svg>
+  )
+}
+
+export type FaceName = 'calendar' | 'coin' | 'box' | 'bag' | 'chat' | 'sun'
 
 /** `open` 0–1 is how wide the smile is. */
 export function Face({ name, className, onDark, open = 1, asleep, delay }: { name: FaceName; className?: string; onDark?: boolean; open?: number; asleep?: boolean; delay?: number }) {
@@ -100,13 +126,6 @@ export function Face({ name, className, onDark, open = 1, asleep, delay }: { nam
       <>
         <path fill={c} d="M48 7c24 0 42 16 42 38S72 83 48 83c-5 0-10-.7-14.5-2L17 90.5c-2.5 1.3-5-.6-4.5-3.3L15 73C9.5 66 6 56 6 45 6 23 24 7 48 7z" />
         {face(48, 36, 1.1)}
-      </>
-    ),
-    clock: (
-      <>
-        <path d="M12 22a13 13 0 0 1 19-13zM84 22a13 13 0 0 0-19-13zM22 82l-8 9M74 82l8 9" fill={c} stroke={c} strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
-        <circle cx="48" cy="52" r="38" fill={c} />
-        {face(48, 46, 1.1)}
       </>
     ),
     sun: (

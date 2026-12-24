@@ -51,6 +51,62 @@ export function useEyes(reach: number): RefObject<SVGGElement> {
   return ref
 }
 
+/**
+ * A raised arm that leans towards the pointer and gives a small wave when the pointer moves.
+ * It greets once when it comes on screen. Put the ref on the arm; `x`, `y` is the elbow in SVG units.
+ */
+export function useWave(x: number, y: number): RefObject<SVGPathElement> {
+  const ref = useRef<SVGPathElement>(null)
+  useEffect(() => {
+    const el = ref.current
+    if (!el || reduced()) return
+    let raf = 0
+    let lean = 0
+    let target = 0
+    let energy = 0
+    let lastX: number | null = null
+    let greet = 0
+    const step = (now: number) => {
+      lean += (target - lean) * 0.09
+      energy *= 0.972
+      el.setAttribute('transform', `rotate(${(lean + Math.sin(now / 115) * 7 * energy).toFixed(2)} ${x} ${y})`)
+      raf = energy > 0.01 || Math.abs(target - lean) > 0.05 ? requestAnimationFrame(step) : 0
+    }
+    const wake = () => {
+      if (!raf) raf = requestAnimationFrame(step)
+    }
+    const move = (e: PointerEvent) => {
+      const box = el.getBoundingClientRect()
+      if (box.bottom < 0 || box.top > window.innerHeight) return
+      const side = (e.clientX - (box.left + box.width / 2)) / window.innerWidth
+      target = Math.max(-1, Math.min(1, side * 1.6)) * 9
+      energy = Math.min(0.8, energy + (lastX === null ? 0.5 : Math.abs(e.clientX - lastX) * 0.0035))
+      lastX = e.clientX
+      wake()
+    }
+    const io = new IntersectionObserver(([e]) => {
+      clearTimeout(greet)
+      if (e.isIntersecting) {
+        greet = window.setTimeout(() => {
+          energy = 1
+          wake()
+        }, 1100)
+      }
+    })
+    io.observe(el)
+    window.addEventListener('pointermove', move, { passive: true })
+    window.addEventListener('pointerdown', move, { passive: true })
+    return () => {
+      cancelAnimationFrame(raf)
+      clearTimeout(greet)
+      io.disconnect()
+      window.removeEventListener('pointermove', move)
+      window.removeEventListener('pointerdown', move)
+    }
+  }, [x, y])
+  return ref
+}
+
 /** 0 → 1 while a tall section scrolls past its sticky child. Calls back only when the value changes. */
 export function useScrollProgress(ref: RefObject<HTMLElement>, onChange: (p: number) => void) {
   const cb = useRef(onChange)
