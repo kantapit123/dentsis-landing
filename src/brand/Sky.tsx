@@ -1,6 +1,6 @@
 import type { RefObject } from 'react'
 
-/** The sun and the moon of the clinic day. Day.tsx moves them with `placeSky`, from the time on the clock. */
+/** The sun and the moon of the clinic day. Day.tsx moves them with `placeSky`. */
 export function Sun({ innerRef }: { innerRef: RefObject<HTMLDivElement> }) {
   return (
     <div ref={innerRef} className="sun" aria-hidden="true">
@@ -46,23 +46,30 @@ export function Moon({ innerRef }: { innerRef: RefObject<HTMLDivElement> }) {
 }
 
 const between = (v: number) => Math.max(0, Math.min(1, v))
+/** 0 → 1 as `v` goes from `a` to `b`, starting and ending gently. */
+export const ease = (v: number, a: number, b: number) => {
+  const x = between((v - a) / (b - a))
+  return x * x * x * (x * (x * 6 - 15) + 10)
+}
 
-/** `min` is minutes since midnight. The sun is up from 06:00 to 18:00 and highest at noon, as it is in Thailand. */
-export function placeSky(min: number, sun: HTMLElement | null, moon: HTMLElement | null, dusk: HTMLElement | null) {
+/**
+ * `p` is how far the day has scrolled, 0 to 1. The sun runs along one arc without stopping: slowly across the day,
+ * then down behind the horizon between the 14:00 and 19:30 steps. The moon rises after it.
+ */
+export function placeSky(p: number, sun: HTMLElement | null, moon: HTMLElement | null) {
   const wide = window.innerWidth >= 1024
   if (sun) {
-    const height = min < 1080 ? Math.sin((Math.PI * (min - 360)) / 720) : 0
-    const across = between((min - 480) / 600)
-    const x = wide ? 49 + across * 22 : 66 + across * 12
-    const y = (wide ? 8 : 9) + 112 * Math.pow(1 - height, wide ? 2.5 : 3.2)
-    sun.style.transform = `translate(${x.toFixed(2)}vw, ${y.toFixed(2)}svh)`
-    sun.style.setProperty('--low', between((0.9 - height) / 0.65).toFixed(3))
-    sun.style.opacity = min >= 1080 ? '0' : '1'
+    const angle = ((62 + 95 * p + 62 * ease(p, 0.5, 0.74)) * Math.PI) / 180
+    const height = Math.sin(angle)
+    const x = (wide ? 60 : 72) - (wide ? 22 : 14) * Math.cos(angle)
+    const y = (wide ? 113 : 110) - (wide ? 105 : 101) * height
+    sun.style.transform = `translate3d(${x.toFixed(3)}vw, ${y.toFixed(3)}svh, 0)`
+    sun.style.setProperty('--low', Math.max(0.45 * (1 - ease(p, 0, 0.3)), between((0.9 - height) / 0.6)).toFixed(3))
+    sun.style.visibility = p > 0.8 ? 'hidden' : 'visible'
   }
   if (moon) {
-    const up = between((min - 1185) / 100)
-    moon.style.transform = `translate(${wide ? 68 : 74}vw, ${((wide ? 10 : 10) + (1 - up) * 16).toFixed(2)}svh)`
+    const up = ease(p, 0.72, 0.94)
+    moon.style.transform = `translate3d(${(wide ? 66 : 73) + up * 2}vw, ${(10 + (1 - up) * 22).toFixed(3)}svh, 0)`
     moon.style.opacity = up.toFixed(3)
   }
-  if (dusk) dusk.style.opacity = between((min - 930) / 150).toFixed(3)
 }

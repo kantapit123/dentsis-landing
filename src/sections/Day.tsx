@@ -1,21 +1,22 @@
-import { Fragment, useRef, useState, type ReactNode } from 'react'
+import { useRef, useState, type ReactNode } from 'react'
 import type { Copy } from '../content/copy'
-import { Moon, Sun, placeSky } from '../brand/Sky'
+import { Moon, Sun, ease, placeSky } from '../brand/Sky'
 import { baht } from '../components/format'
 import { useCount, useScrollProgress } from '../lib/motion'
 import { Check } from '../components/ui'
 
 type T = Copy['day']
 
+/** `from` and `to` are in steps: 1 is the moment the second step starts. */
 const SKY = [
-  'linear-gradient(#E9DFD6, #F7F3EE)',
-  'linear-gradient(#D2E1E4, #F1F5F5)',
-  'linear-gradient(#BCD5DA, #EAF1F1)',
-  'linear-gradient(#ACCAD0, #E5EDED)',
-  'linear-gradient(#122C38, #5F5058)',
-  'linear-gradient(#041C1E, #0A3437)',
+  { bg: 'linear-gradient(#E9DFD6, #F7F3EE)', from: 0, to: 0 },
+  { bg: 'linear-gradient(#D2E1E4, #F1F5F5)', from: 0.45, to: 1.35 },
+  { bg: 'linear-gradient(#BCD5DA, #EAF1F1)', from: 1.4, to: 2.4 },
+  { bg: 'linear-gradient(#ACCAD0, #E5EDED)', from: 2.4, to: 3.3 },
+  { bg: 'linear-gradient(#A9B9BF, #E6D3C3 62%, #E3BE9F)', from: 3.2, to: 3.9 }, // sunset
+  { bg: 'linear-gradient(#122C38, #5F5058)', from: 3.75, to: 4.2 },
+  { bg: 'linear-gradient(#041C1E, #0A3437)', from: 4.6, to: 5.3 },
 ]
-const DUSK = 'linear-gradient(#A9B9BF, #E6D3C3 62%, #E3BE9F)' // fades in as the sun goes down
 const DARK_FROM = 4 // evening and night use white text
 
 const minutes = (hhmm: string) => {
@@ -160,13 +161,13 @@ export default function Day({ t, sample, onTone }: { t: T; sample: string; onTon
   const time = useRef<HTMLSpanElement>(null)
   const sun = useRef<HTMLDivElement>(null)
   const moon = useRef<HTMLDivElement>(null)
-  const dusk = useRef<HTMLDivElement>(null)
+  const skies = useRef<(HTMLDivElement | null)[]>([])
   const [step, setStep] = useState(0)
   const n = t.steps.length
   const dark = step >= DARK_FROM
 
   // Each step holds its time, then the clock runs to the next one.
-  useScrollProgress(section, (p) => {
+  useScrollProgress(section, (p, raw) => {
     const at = Math.min(n - 0.001, p * n)
     const i = Math.floor(at)
     const run = i < n - 1 ? Math.max(0, (at - i - 0.62) / 0.38) : 0
@@ -174,9 +175,13 @@ export default function Day({ t, sample, onTone }: { t: T; sample: string; onTon
     const to = minutes(t.steps[Math.min(n - 1, i + 1)].time)
     const now = from + (to - from) * run
     if (time.current) time.current.textContent = clock(now)
-    placeSky(now, sun.current, moon.current, dusk.current)
+    placeSky(p, sun.current, moon.current)
+    // One sky melts into the next around the moment the step changes
+    skies.current.forEach((el, k) => {
+      if (el) el.style.opacity = k === 0 ? '1' : ease(p * n, SKY[k].from, SKY[k].to).toFixed(3)
+    })
     setStep(i)
-    onTone(p <= 0 || p >= 1 ? null : i >= DARK_FROM ? 'dark' : 'light')
+    onTone(raw <= 0 || raw >= 1 ? null : i >= DARK_FROM ? 'dark' : 'light')
   })
 
   const panels: ReactNode[] = [
@@ -195,13 +200,11 @@ export default function Day({ t, sample, onTone }: { t: T; sample: string; onTon
   return (
     <section id="day" ref={section} className="relative" style={{ height: `${n * 85 + 100}svh` }}>
       <div className="sticky top-0 h-[100svh] overflow-hidden">
-        {SKY.map((bg, i) => (
-          <Fragment key={bg}>
-            {i === DARK_FROM && <div ref={dusk} className="absolute inset-0" style={{ backgroundImage: DUSK, opacity: 0 }} />}
-            <div className="absolute inset-0 transition-opacity duration-1000" style={{ backgroundImage: bg, opacity: i <= step ? 1 : 0 }} />
-          </Fragment>
+        {SKY.map(({ bg }, k) => (
+          <div key={bg} ref={(el) => (skies.current[k] = el)} className="absolute inset-0" style={{ backgroundImage: bg, opacity: k ? 0 : 1 }}>
+            {k === SKY.length - 1 && <div className="stars absolute inset-0" />}
+          </div>
         ))}
-        <div className={`stars absolute inset-0 transition-opacity duration-1000 ${step === n - 1 ? 'opacity-100' : 'opacity-0'}`} />
         <Sun innerRef={sun} />
         <Moon innerRef={moon} />
 

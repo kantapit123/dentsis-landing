@@ -32,25 +32,39 @@ export function useDrift<T extends HTMLElement>(): RefObject<T> {
   return ref
 }
 
-/** 0 → 1 while a tall section scrolls past its sticky child. Calls back only when the value changes. */
-export function useScrollProgress(ref: RefObject<HTMLElement>, onChange: (p: number) => void) {
+/**
+ * 0 → 1 while a tall section scrolls past its sticky child. `p` glides towards the real position, so a mouse wheel
+ * that jumps in steps still moves things evenly; `raw` is the real position. With reduced motion both are the same.
+ */
+export function useScrollProgress(ref: RefObject<HTMLElement>, onChange: (p: number, raw: number) => void) {
   const cb = useRef(onChange)
   cb.current = onChange
   useEffect(() => {
+    const still = reduced()
     let raf = 0
-    let last = -1
-    const read = () => {
+    let p = -1
+    let then = 0
+    const step = (now: number) => {
       raf = 0
       const el = ref.current
       if (!el) return
       const box = el.getBoundingClientRect()
-      const p = Math.min(1, Math.max(0, -box.top / Math.max(1, box.height - window.innerHeight)))
-      if (p !== last) cb.current((last = p))
+      const raw = Math.min(1, Math.max(0, -box.top / Math.max(1, box.height - window.innerHeight)))
+      const dt = then ? Math.min(50, Math.max(0, now - then)) : 16
+      then = now
+      const gap = raw - p
+      // Glide while the section is in view; land at once on load, after a jump link, or when it is off screen
+      const away = box.bottom < 0 || box.top > window.innerHeight
+      p = p < 0 || still || away || Math.abs(gap) < 0.0002 ? raw : p + gap * (1 - Math.exp(-dt / 170))
+      cb.current(p, raw)
+      if (p !== raw) raf = requestAnimationFrame(step)
     }
     const ask = () => {
-      if (!raf) raf = requestAnimationFrame(read)
+      if (raf) return
+      then = 0
+      raf = requestAnimationFrame(step)
     }
-    read()
+    ask()
     window.addEventListener('scroll', ask, { passive: true })
     window.addEventListener('resize', ask)
     return () => {

@@ -140,7 +140,7 @@
   border-radius: 50%;
 }
 .sun-glow {
-  inset: -230%;
+  inset: -260%;
   background: radial-gradient(closest-side, rgba(255, 246, 214, 0.95) 14%, rgba(255, 240, 196, 0.5) 30%, rgba(255, 240, 200, 0.16) 58%, transparent);
 }
 .sun-glow-low {
@@ -149,12 +149,12 @@
 }
 .sun-disc {
   inset: 0;
-  background: radial-gradient(#fffef8 48%, #fff3cc 86%, #ffeab0);
-  box-shadow: 0 0 22px 5px rgba(255, 240, 190, 0.85);
+  background: radial-gradient(closest-side, #fffef9 55%, #fff8e2 78%, #fff1c9 94%, rgba(255, 241, 201, 0));
+  box-shadow: 0 0 34px 10px rgba(255, 242, 200, 0.75);
 }
 .sun-disc-low {
-  background: radial-gradient(#ffedc8 25%, #ffd795 75%, #fdc981);
-  box-shadow: 0 0 26px 8px rgba(253, 199, 126, 0.75);
+  background: radial-gradient(closest-side, #fff0d0 30%, #ffdfa6 72%, #fed08c 94%, rgba(254, 208, 140, 0));
+  box-shadow: 0 0 36px 12px rgba(253, 202, 132, 0.62);
   opacity: var(--low);
 }
 .moon::before {
