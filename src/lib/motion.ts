@@ -2,6 +2,36 @@ import { useEffect, useRef, useState, type RefObject } from 'react'
 
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
+/** Sets --dx and --dy (-1 to 1) on the element from where the pointer is, so its layers can shift a little. */
+export function useDrift<T extends HTMLElement>(): RefObject<T> {
+  const ref = useRef<T>(null)
+  useEffect(() => {
+    const el = ref.current
+    if (!el || reduced() || !window.matchMedia('(hover: hover)').matches) return
+    let raf = 0
+    let x = 0
+    let y = 0
+    const paint = () => {
+      raf = 0
+      el.style.setProperty('--dx', x.toFixed(3))
+      el.style.setProperty('--dy', y.toFixed(3))
+    }
+    const move = (e: PointerEvent) => {
+      const box = el.getBoundingClientRect()
+      if (box.bottom < 0 || box.top > window.innerHeight) return
+      x = Math.max(-1, Math.min(1, (e.clientX - box.left - box.width / 2) / window.innerWidth))
+      y = Math.max(-1, Math.min(1, (e.clientY - box.top - box.height / 2) / window.innerHeight))
+      if (!raf) raf = requestAnimationFrame(paint)
+    }
+    window.addEventListener('pointermove', move, { passive: true })
+    return () => {
+      cancelAnimationFrame(raf)
+      window.removeEventListener('pointermove', move)
+    }
+  }, [])
+  return ref
+}
+
 /** 0 → 1 while a tall section scrolls past its sticky child. Calls back only when the value changes. */
 export function useScrollProgress(ref: RefObject<HTMLElement>, onChange: (p: number) => void) {
   const cb = useRef(onChange)

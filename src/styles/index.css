@@ -44,8 +44,80 @@
   }
 }
 
-.hero-mark {
-  margin-bottom: 1.6vw;
+/* ── Mirror ─────────────────────────────────────────────────── */
+.mirror {
+  --dx: 0;
+  --dy: 0;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  isolation: isolate;
+}
+/* Same build as the logo: the handle runs up from the right edge of the ring, 22° off vertical */
+.mirror-handle {
+  position: absolute;
+  z-index: -1;
+  right: 3.6%;
+  bottom: 31.3%;
+  width: 11.5%;
+  height: var(--handle, 150%);
+  transform-origin: 100% 100%;
+  rotate: 22deg;
+  border-radius: 999px 999px 0 0;
+  background: linear-gradient(90deg, #5fb0a6, #a5e2d9 38%, #7fcfc4 62%, #4f9d94);
+}
+.mirror-rim {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #fff 18%, #c3d6d5 46%, #fdffff 66%, #a9c3c2);
+  box-shadow:
+    0 50px 90px -30px rgba(2, 24, 26, 0.7),
+    0 0 90px rgba(127, 207, 196, 0.22);
+}
+.mirror-glass {
+  position: absolute;
+  inset: 5.2%;
+  overflow: hidden;
+  border-radius: 50%;
+  container-type: size;
+  background: #fff;
+  /* Safari keeps the round clip while the image inside moves */
+  -webkit-mask-image: radial-gradient(#000, #000);
+}
+.mirror-image {
+  position: absolute;
+  inset: -3%;
+  container-type: size;
+  transform: translate(calc(var(--dx) * -2.6%), calc(var(--dy) * -2.6%));
+  transition: transform 260ms ease-out;
+}
+.mirror-shine {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: linear-gradient(118deg, rgba(255, 255, 255, 0.45) 9%, transparent 27%, transparent 60%, rgba(255, 255, 255, 0.26) 64%, rgba(255, 255, 255, 0.26) 69%, transparent 73%);
+  box-shadow:
+    inset 0 0 0 2px rgba(7, 57, 59, 0.12),
+    inset 0 14px 44px rgba(7, 57, 59, 0.2);
+  transform: translate(calc(var(--dx) * 5%), calc(var(--dy) * 5%)) scale(1.1);
+  transition: transform 260ms ease-out;
+}
+.chip-float {
+  @apply absolute z-10 rounded-2xl bg-white px-4 py-3 text-ink shadow-[0_24px_50px_-18px_rgba(2,24,26,.6)];
+}
+.dawn {
+  background:
+    radial-gradient(70% 55% at 88% 104%, rgba(247, 205, 156, 0.42), transparent 72%),
+    radial-gradient(46% 62% at 74% 48%, rgba(127, 207, 196, 0.26), transparent 74%), linear-gradient(168deg, #07393b, #0b5052 58%, #16605f);
+}
+.evening {
+  background:
+    radial-gradient(44% 46% at 24% 66%, rgba(127, 207, 196, 0.2), transparent 74%), linear-gradient(#0b5052, #07393b 58%, #042426);
+}
+.squares {
+  background-image: linear-gradient(#d8e2e1 1px, transparent 1px), linear-gradient(90deg, #d8e2e1 1px, transparent 1px);
+  background-size: 14.28cqw 14.28cqw;
 }
 
 /* ── Sun and moon ───────────────────────────────────────────── */

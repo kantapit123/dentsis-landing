@@ -12,26 +12,34 @@ export function Sun({ innerRef }: { innerRef: RefObject<HTMLDivElement> }) {
   )
 }
 
+function MoonFace() {
+  return (
+    <>
+      <defs>
+        <radialGradient id="moon-face" cx=".38" cy=".34" r=".78">
+          <stop offset="0" stopColor="#FBFAF3" />
+          <stop offset=".62" stopColor="#E6E6DC" />
+          <stop offset="1" stopColor="#B4BDB9" />
+        </radialGradient>
+      </defs>
+      <circle cx="50" cy="50" r="50" fill="url(#moon-face)" />
+      <g fill="#9BA8A5" opacity=".34">
+        <ellipse cx="36" cy="33" rx="15" ry="12" />
+        <ellipse cx="60" cy="27" rx="9" ry="7" />
+        <ellipse cx="66" cy="49" rx="12" ry="14" />
+        <ellipse cx="31" cy="60" rx="9" ry="11" />
+        <circle cx="53" cy="76" r="5" />
+        <circle cx="76" cy="70" r="3.5" />
+      </g>
+    </>
+  )
+}
+
 export function Moon({ innerRef }: { innerRef: RefObject<HTMLDivElement> }) {
   return (
     <div ref={innerRef} className="moon" style={{ opacity: 0 }} aria-hidden="true">
       <svg viewBox="0 0 100 100" className="relative h-full w-full">
-        <defs>
-          <radialGradient id="moon-face" cx=".38" cy=".34" r=".78">
-            <stop offset="0" stopColor="#FBFAF3" />
-            <stop offset=".62" stopColor="#E6E6DC" />
-            <stop offset="1" stopColor="#B4BDB9" />
-          </radialGradient>
-        </defs>
-        <circle cx="50" cy="50" r="50" fill="url(#moon-face)" />
-        <g fill="#9BA8A5" opacity=".34">
-          <ellipse cx="36" cy="33" rx="15" ry="12" />
-          <ellipse cx="60" cy="27" rx="9" ry="7" />
-          <ellipse cx="66" cy="49" rx="12" ry="14" />
-          <ellipse cx="31" cy="60" rx="9" ry="11" />
-          <circle cx="53" cy="76" r="5" />
-          <circle cx="76" cy="70" r="3.5" />
-        </g>
+        <MoonFace />
       </svg>
     </div>
   )

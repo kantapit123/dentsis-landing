@@ -28,7 +28,7 @@ export default function Header({ language, setLanguage, t, sky }: { language: La
   return (
     <header className={`fixed inset-x-0 top-0 z-40 transition-colors duration-300 ${light ? 'text-ink' : 'text-white'} ${paper ? 'bg-white shadow-[0_1px_0_#D5E3E2]' : ''}`} style={{ paddingTop: 'env(safe-area-inset-top, 0px)' }}>
       <div className="wrap flex h-16 items-center justify-between gap-6">
-        <a href="#top" aria-label="Dentsis" className={`transition-opacity duration-300 ${solid || open ? '' : 'pointer-events-none opacity-0'}`} tabIndex={solid || open ? 0 : -1}>
+        <a href="#top" aria-label="Dentsis" >
           <Wordmark className="h-8 w-auto" onDark={!light} />
         </a>
         <nav className="hidden items-center gap-7 text-[16px] font-medium lg:flex" aria-label="Main">

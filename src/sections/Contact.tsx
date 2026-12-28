@@ -1,11 +1,37 @@
 import { useState, type FormEvent } from 'react'
 import type { Copy } from '../content/copy'
-import { Mark } from '../brand/Logo'
+import Mirror from '../brand/Mirror'
+import { Check } from '../components/ui'
 
 const DENTISTS = ['1', '2–3', '4–6', '7+']
 const REQUIRED = ['name', 'phone', 'clinic'] as const
 type Required = (typeof REQUIRED)[number]
 const EMPTY = { name: '', phone: '', clinic: '', dentists: '', message: '', website: '' }
+
+/** The demo booking in the mirror. It fills in as the visitor types. */
+function Ticket({ t, name, clinic, dentists, sent }: { t: Copy['contact']['card']; name: string; clinic: string; dentists: string; sent: boolean }) {
+  const line = (value: string, empty: string) => <span className={`block truncate ${value.trim() ? '' : 'opacity-40'}`}>{value.trim() || empty}</span>
+  return (
+    <div className="absolute inset-0 grid place-items-center bg-gradient-to-b from-white to-teal-wash text-ink">
+      <div className="squares absolute inset-0" />
+      <div className="relative w-[70cqw] overflow-hidden rounded-[4.5cqw] bg-white shadow-[0_3cqw_9cqw_-3cqw_rgba(4,36,38,.45)]">
+        <div className="bg-teal px-[5cqw] py-[3.6cqw] text-white">
+          <p className="font-display text-[5.6cqw] font-bold leading-tight">{t.title}</p>
+          <p className="text-[3.9cqw] leading-tight text-[#DDEFEE]">{t.length}</p>
+        </div>
+        <div className="flex flex-col gap-[1.2cqw] px-[5cqw] py-[4.4cqw] leading-snug">
+          <p className="text-[5.6cqw] font-semibold">{line(name, t.name)}</p>
+          <p className="text-[4.4cqw]">{line(clinic, t.clinic)}</p>
+          {dentists && <p className="num text-[4cqw] text-ink-2">{t.dentists.replace('{n}', dentists)}</p>}
+          <p className={`mt-[1.6cqw] flex w-fit items-center gap-[1.4cqw] rounded-full px-[3.4cqw] py-[1.2cqw] text-[3.7cqw] font-semibold ${sent ? 'bg-teal text-white' : 'bg-teal-wash text-ink-2'}`}>
+            {sent && <Check className="h-[4cqw] w-[4cqw]" />}
+            {sent ? t.done : t.wait}
+          </p>
+        </div>
+      </div>
+    </div>
+  )
+}
 
 /** It only says "sent" when the server took the request. */
 export default function Contact({ t }: { t: Copy['contact'] }) {
@@ -53,14 +79,16 @@ export default function Contact({ t }: { t: Copy['contact'] }) {
   )
 
   return (
-    <section id="contact" className="overflow-hidden bg-teal-ground text-white">
+    <section id="contact" className="evening overflow-hidden text-white">
       <div className="wrap grid gap-14 py-24 lg:grid-cols-2 lg:gap-20 lg:py-36">
         <div className="flex flex-col justify-between gap-10">
           <div>
             <h2 className="font-display text-[clamp(2.6rem,6.2vw,5.4rem)] font-bold leading-[1.18] tracking-[-0.02em] whitespace-pre-line">{t.title}</h2>
             <p className="mt-5 max-w-[30rem] text-[19px] leading-[1.7] text-[#DDEFEE]">{t.lede}</p>
           </div>
-          <Mark className="h-48 w-auto self-start sm:h-64 lg:h-[360px]" />
+          <Mirror className="ml-[2%] [--handle:112%] !w-[min(74vw,430px)] lg:!w-[min(34vw,430px)]">
+            <Ticket t={t.card} name={data.name} clinic={data.clinic} dentists={data.dentists} sent={state === 'sent'} />
+          </Mirror>
         </div>
 
         {state === 'sent' ? (

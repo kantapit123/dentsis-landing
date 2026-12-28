@@ -244,6 +244,7 @@ const th = {
     failed: 'ส่งไม่สำเร็จ ข้อมูลที่กรอกยังอยู่ครบ กรุณาลองอีกครั้ง',
     required: 'กรุณากรอกช่องนี้',
     privacy: 'เราใช้ข้อมูลนี้เพื่อติดต่อนัดเดโมเท่านั้น',
+    card: { title: 'นัดเดโม Dentsis', length: '30 นาที', name: 'ชื่อของคุณ', clinic: 'คลินิกของคุณ', dentists: 'หมอ {n} คน', wait: 'ยังไม่ได้ส่ง', done: 'ส่งแล้ว' },
   },
   footer: { tagline: 'ระบบบริหารคลินิกทันตกรรม', rights: '© 2026 Dentsis', top: 'กลับขึ้นด้านบน' },
 }
@@ -495,6 +496,7 @@ const en: Copy = {
     failed: 'That did not send. Everything you typed is still here, please try again.',
     required: 'Please fill this in',
     privacy: 'We only use this to arrange your demo.',
+    card: { title: 'Dentsis demo', length: '30 minutes', name: 'Your name', clinic: 'Your clinic', dentists: 'Dentists: {n}', wait: 'Not sent yet', done: 'Sent' },
   },
   footer: { tagline: 'Dental clinic management', rights: '© 2026 Dentsis', top: 'Back to top' },
 }
