@@ -1,6 +1,6 @@
 import { Fragment, useState } from 'react'
 import type { Copy } from '../content/copy'
-import { Dee } from '../brand/Face'
+import { Mark } from '../brand/Face'
 import type { Page } from './Clinic'
 
 type T = Copy['pc']['bin']
@@ -24,7 +24,7 @@ export default function Bin({ t, files, setFiles, openPage }: { t: T; files: num
   if (!files.length)
     return (
       <div className="grid h-full place-content-center justify-items-center gap-4 bg-teal p-6 text-center text-white" role="status">
-        <Dee className="h-32 w-auto" />
+        <Mark className="h-32 w-auto" />
         <p className="font-display text-[24px] font-bold leading-snug">{t.empty}</p>
         <p className="text-[16px] text-[#DDEFEE]">{t.emptyBody}</p>
         <button type="button" onClick={() => openPage('schedule')} className="min-h-11 rounded-xl bg-white px-5 text-[16px] font-semibold text-teal-deep hover:bg-teal-soft">

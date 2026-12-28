@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react'
 import type { Copy } from '../content/copy'
 import { SectionHead } from '../components/ui'
-import { Face } from '../brand/Face'
+import { Mark } from '../brand/Face'
 import Bin, { Sheet } from './Bin'
 import Clinic, { type Page } from './Clinic'
 import { bookings, entries, patients, requests, stock } from './clinic-data'
@@ -116,7 +116,7 @@ export default function Computer({ t }: { t: T }) {
   const top = [...order].reverse().find((id) => wins[id].open && !wins[id].hidden)
 
   const apps: { id: Id; name: string; icon: ReactNode; small: ReactNode }[] = [
-    { id: 'clinic', name: 'Dentsis', icon: <span className="grid h-12 w-12 place-items-center rounded-xl bg-white"><Face name="sun" className="h-9 w-9" /></span>, small: <Face name="sun" className="h-6 w-6" /> },
+    { id: 'clinic', name: 'Dentsis', icon: <span className="grid h-12 w-12 place-items-center rounded-xl bg-white"><Mark onLight className="h-8 w-8" /></span>, small: <Mark className="h-6 w-6" /> },
     { id: 'todo', name: t.todo.name, icon: <span className="grid h-12 w-12 place-items-center rounded-xl bg-[#FFF3CF] text-[26px] font-bold leading-none text-[#7A5A00]">✓</span>, small: <span className="grid h-6 w-6 place-items-center rounded bg-[#FFF3CF] text-[14px] font-bold text-[#7A5A00]">✓</span> },
     { id: 'bin', name: t.bin.name, icon: <Bucket full={files.length > 0} />, small: <Sheet className="h-6 w-5" /> },
   ]

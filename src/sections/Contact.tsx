@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import type { Copy } from '../content/copy'
-import { Dee } from '../brand/Face'
+import { Mark } from '../brand/Face'
 
 const DENTISTS = ['1', '2–3', '4–6', '7+']
 const REQUIRED = ['name', 'phone', 'clinic'] as const
@@ -60,7 +60,7 @@ export default function Contact({ t }: { t: Copy['contact'] }) {
             <h2 className="font-display text-[clamp(2.6rem,6.2vw,5.4rem)] font-bold leading-[1.18] tracking-[-0.02em] whitespace-pre-line">{t.title}</h2>
             <p className="mt-5 max-w-[30rem] text-[19px] leading-[1.7] text-[#DDEFEE]">{t.lede}</p>
           </div>
-          <Dee className="h-48 w-auto self-start sm:h-64 lg:h-[360px]" />
+          <Mark className="h-48 w-auto self-start sm:h-64 lg:h-[360px]" />
         </div>
 
         {state === 'sent' ? (

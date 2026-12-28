@@ -1,14 +1,15 @@
 import type { ReactNode } from 'react'
-import { useEyes, useWave } from '../lib/motion'
+import { useEyes } from '../lib/motion'
 import { LETTERS } from './letters'
 
 /**
  * Dentsis brand, same drawings as dentsis-web components/brand/Brand.tsx.
- * Yellow is only ever the eyes. Never paint teeth, or a tooth shape, yellow.
+ * The logo has no face and no yellow. In the faces, yellow is only ever the eyes: never paint teeth yellow.
  */
 const TEAL = '#0A6E70'
 const INK = '#07393B'
 const YELLOW = '#FFB92E'
+const MINT = '#7FCFC4'
 
 /** A "D" lying on its back: the mouth. x, y = top left. */
 export function mouth(x: number, y: number, w: number, h: number, corner = 4) {
@@ -35,36 +36,15 @@ function Eyes({ at, r, reach = 3, asleep, delay = 0 }: EyesProps) {
   )
 }
 
-/** The d raising its hand: the round stem waves from the elbow. At rest it is exactly the logo. */
-function Volunteer({ body, inside }: { body: string; inside: string }) {
-  const arm = useWave(78.5, 50)
+/** A dental mirror is the d of "dentsis". */
+export function Wordmark({ className, onDark }: { className?: string; onDark?: boolean }) {
   return (
-    <>
-      <path fill={body} d="M69 50a9.5 9.5 0 0 1 19 0V81a9 9 0 0 1-9 9H41a33 33 0 1 1 28-50.5z" />
-      <path ref={arm} d="M78.5 50V13" fill="none" stroke={body} strokeWidth="19" strokeLinecap="round" />
-      <Eyes at={[[28.5, 49], [53.5, 49]]} r={7.5} reach={3.2} />
-      <path fill={inside} d={mouth(22, 61, 38, 20)} />
-    </>
-  )
-}
-
-export function Wordmark({ className, onDark, volunteer }: { className?: string; onDark?: boolean; volunteer?: boolean }) {
-  const body = onDark ? '#fff' : TEAL
-  const inside = onDark ? TEAL : '#fff'
-  return (
-    <svg viewBox="0 -79 332 81" className={`overflow-visible ${className ?? ''}`} aria-hidden="true">
-      <g transform="translate(-7.2 -80.6) scale(.896)">
-        {volunteer ? (
-          <Volunteer body={body} inside={inside} />
-        ) : (
-          <>
-            <path fill={body} d="M69 13a9.5 9.5 0 0 1 19 0V81a9 9 0 0 1-9 9H41a33 33 0 1 1 28-50.5z" />
-            <Eyes at={[[28.5, 49], [53.5, 49]]} r={7.5} reach={3.2} />
-            <path fill={inside} d={mouth(22, 61, 38, 20)} />
-          </>
-        )}
+    <svg viewBox="0 -73 311.4 75" className={className} aria-hidden="true">
+      <g transform="translate(25.4 -24.3)">
+        <path fill={onDark ? MINT : INK} d="M23.55 9.52L41.81 -35.69A7.25 7.25 0 0 0 28.37 -41.12L10.11 4.08z" />
+        <path fill={onDark ? '#fff' : TEAL} fillRule="evenodd" d="M25.4 0A25.4 25.4 0 1 1 -25.4 0A25.4 25.4 0 1 1 25.4 0zM10.9 0A10.9 10.9 0 1 0 -10.9 0A10.9 10.9 0 1 0 10.9 0z" />
       </g>
-      <g transform="translate(76.3 0)" fill={onDark ? '#fff' : INK}>
+      <g transform="translate(57.3 0)" fill={onDark ? '#fff' : INK}>
         {LETTERS.map((d, i) => (
           <path key={i} d={d} />
         ))}
@@ -73,11 +53,12 @@ export function Wordmark({ className, onDark, volunteer }: { className?: string;
   )
 }
 
-/** The volunteering d on its own, white on teal. */
-export function Dee({ className }: { className?: string }) {
+/** The mirror d on its own, drawn heavier than in the wordmark. For dark ground unless `onLight`. */
+export function Mark({ className, onLight }: { className?: string; onLight?: boolean }) {
   return (
-    <svg viewBox="6 0 86 92" className={`overflow-visible ${className ?? ''}`} aria-hidden="true">
-      <Volunteer body="#fff" inside={TEAL} />
+    <svg viewBox="-31 -45.67 78 78" className={className} aria-hidden="true">
+      <path fill={onLight ? INK : MINT} d="M28.74 11.61L46.35 -31.96A9 9 0 0 0 29.66 -38.71L12.05 4.87z" />
+      <path fill={onLight ? TEAL : '#fff'} fillRule="evenodd" d="M31 0A31 31 0 1 1 -31 0A31 31 0 1 1 31 0zM13 0A13 13 0 1 0 -13 0A13 13 0 1 0 13 0z" />
     </svg>
   )
 }

@@ -22,7 +22,7 @@ export default function Hero({ t }: { t: Copy['hero'] }) {
         </div>
       </div>
       <div className="px-[max(12px,2.2vw)]">
-        <Wordmark onDark volunteer className="hero-mark block w-full" />
+        <Wordmark onDark className="hero-mark block w-full" />
       </div>
     </section>
   )
