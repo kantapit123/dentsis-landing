@@ -35,7 +35,7 @@ export default function App() {
         <More t={t.more} />
         <Pricing t={t.pricing} />
         <Faq t={t.faq} />
-        <Contact t={t.contact} sign={t.hero.sign} language={language} />
+        <Contact t={t.contact} sign={t.hero.sign} />
       </main>
       <Footer t={t.footer} nav={t.nav} />
     </>

@@ -243,10 +243,21 @@ For this landing page, the **free tier is sufficient**.
 
 ## Demo request form
 
-The form posts to `/api/demo` (`functions/api/demo.ts`, a Cloudflare Pages Function). It passes the request on to a webhook.
+The form posts to `/api/demo` (`functions/api/demo.ts`, a Cloudflare Pages Function). It sends the request to Discord and by email. Each channel works on its own; the visitor hears "sent" when at least one of them took it.
 
-1. In Discord: the channel's settings → Integrations → Webhooks → New Webhook → Copy Webhook URL. Use a private channel: requests hold names and phone numbers. (Slack and Google Chat webhooks work too.)
-2. In Cloudflare: Pages project → Settings → Variables and Secrets → add the secret `LEAD_WEBHOOK_URL` for Production (and Preview, to test there). Anyone with this URL can post to the channel, so keep it out of git and chats.
-3. Redeploy, then send one test request from the site.
+All values below go in the Pages project → Settings → Variables and Secrets, for Production (and Preview, to test there). Add them as secrets and keep them out of git and chats.
 
-Until the secret is set, the form tells visitors that the request did not send.
+**Discord**
+
+1. In a private channel (requests hold names and phone numbers): settings → Integrations → Webhooks → New Webhook → Copy Webhook URL. Slack and Google Chat webhooks work too.
+2. Add it as `LEAD_WEBHOOK_URL`.
+
+**Email** (Cloudflare Email Service; free when the recipient is a verified address of the account)
+
+1. In Cloudflare, turn on Email Routing for dentsis.work and verify the mailbox that should receive the requests as a destination address.
+2. Create an API token that may send email with Email Service, for this account only.
+3. Add `LEAD_EMAIL_TOKEN` (the token), `LEAD_EMAIL_ACCOUNT_ID` (the account ID), `LEAD_EMAIL_FROM` (an address on dentsis.work) and `LEAD_EMAIL_TO` (the verified mailbox). Email stays off until all four are set.
+
+Then redeploy and send one test request from the site. If a channel fails, the function log names it and the status, never the visitor's details.
+
+Until at least one channel is set up, the form tells visitors that the request did not send.

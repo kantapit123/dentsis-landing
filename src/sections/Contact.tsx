@@ -1,6 +1,5 @@
 import { useState, type FormEvent } from 'react'
 import type { Copy } from '../content/copy'
-import type { Language } from '../content/copy'
 import { company } from '../content/company'
 import { Billboard, ClinicFront, Stars, Street } from '../brand/Street'
 
@@ -10,7 +9,7 @@ type Required = (typeof REQUIRED)[number]
 const EMPTY = { name: '', phone: '', clinic: '', dentists: '', message: '', website: '' }
 
 /** It only says "sent" when the server took the request. */
-export default function Contact({ t, sign, language }: { t: Copy['contact']; sign: string; language: Language }) {
+export default function Contact({ t, sign }: { t: Copy['contact']; sign: string }) {
   const [data, setData] = useState(EMPTY)
   const [missing, setMissing] = useState<Required[]>([])
   const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'failed'>('idle')
@@ -40,7 +39,6 @@ export default function Contact({ t, sign, language }: { t: Copy['contact']; sig
   }
 
   const box = 'w-full rounded-lg border border-transparent bg-[#EDF3F1] px-4 text-[17px] text-ink outline-none transition-shadow focus:bg-white focus:shadow-[0_0_0_4px_rgba(127,207,196,.55)]'
-  const when = company.callback[language]
   const field = (k: Required, type: string, autoComplete: string) => (
     <div>
       <label htmlFor={`c-${k}`} className="mb-1.5 block text-[16px] font-semibold">
@@ -80,6 +78,14 @@ export default function Contact({ t, sign, language }: { t: Copy['contact']; sig
         <div>
           <h2 className="whitespace-pre-line font-display text-[clamp(2.5rem,5.2vw,4.6rem)] font-bold leading-[1.2] tracking-[-0.02em]">{t.title}</h2>
           <p className="mt-4 max-w-[27rem] text-[18px] leading-[1.7] text-[#DDEFEE] sm:text-[19px]">{t.lede}</p>
+          {company.phone && (
+            <p className="mt-6 text-[17px] text-[#DDEFEE]">
+              {t.call}{' '}
+              <a href={company.phoneHref} className="num whitespace-nowrap font-display text-[24px] font-semibold text-white underline decoration-white/40 underline-offset-[6px] hover:decoration-white">
+                {company.phone}
+              </a>
+            </p>
+          )}
         </div>
         <div className="flex flex-col items-center self-end">
           <Billboard mood="night" className="w-full max-w-[660px]">
@@ -124,8 +130,12 @@ export default function Contact({ t, sign, language }: { t: Copy['contact']; sig
                   {state === 'sending' ? t.sending : t.submit}
                 </button>
                 <p className="text-[15px] leading-relaxed text-[#DDEFEE] sm:col-span-2">
-                  {when && `${t.callback.replace('{when}', when)} `}
-                  {t.privacy}
+                  {t.privacy}{' '}
+              {company.privacyUrl && (
+                <a href={company.privacyUrl} className="whitespace-nowrap underline underline-offset-4 hover:text-white">
+                  {t.policy}
+                </a>
+              )}
                 </p>
               </form>
             )}

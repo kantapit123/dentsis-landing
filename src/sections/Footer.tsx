@@ -12,7 +12,7 @@ export default function Footer({ t, nav }: { t: Copy['footer']; nav: Copy['nav']
     ['#faq', nav.faq],
   ]
   const reach = [
-    company.phone && [`tel:${company.phone.replace(/[^+\d]/g, '')}`, company.phone],
+    company.phone && [company.phoneHref, company.phone],
     company.line && [company.lineUrl || undefined, `LINE ${company.line}`],
     company.email && [`mailto:${company.email}`, company.email],
     company.privacyUrl && [company.privacyUrl, t.privacy],

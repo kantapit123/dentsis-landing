@@ -1,15 +1,14 @@
 /**
  * Who runs Dentsis and how to reach them. Only filled fields are shown, in the footer and next to the demo form.
- * Never put a guess here.
+ * Never put a guess here. There is no registered company: legalName stays empty until there is one.
  */
 export const company = {
   legalName: '',
   address: '',
-  phone: '',
+  phone: '091-064-8085',
+  phoneHref: 'tel:+66910648085',
   line: '', // LINE OA ID, with the @
   lineUrl: '',
-  email: '',
-  privacyUrl: '',
-  /** How soon a demo request gets a call back, in each language, for example 'ภายใน 1 วันทำการ' */
-  callback: { th: '', en: '' },
+  email: '', // fill in once the mailbox on dentsis.work receives mail
+  privacyUrl: '/privacy',
 }
