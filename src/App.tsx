@@ -25,7 +25,7 @@ export default function App() {
     <>
       <Header language={language} setLanguage={setLanguage} t={t.nav} sky={sky} />
       <main>
-        <Hero t={t.hero} app={t.pc.app} close={t.day.close} sample={t.sample} />
+        <Hero t={t.hero} app={t.pc.app} sample={t.sample} />
         <Facts t={t.facts} />
         <Day t={t.day} sample={t.sample} onTone={setSky} />
         {/* Remounts on a language change: its sample data is text in that language */}
@@ -35,7 +35,7 @@ export default function App() {
         <More t={t.more} />
         <Pricing t={t.pricing} />
         <Faq t={t.faq} />
-        <Contact t={t.contact} />
+        <Contact t={t.contact} sign={t.hero.sign} language={language} />
       </main>
       <Footer t={t.footer} nav={t.nav} />
     </>

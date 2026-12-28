@@ -1,5 +1,6 @@
 import { useRef, useState, type ReactNode } from 'react'
 import type { Copy } from '../content/copy'
+import { Stars } from '../brand/Street'
 import { Moon, Sun, ease, placeSky } from '../brand/Sky'
 import { baht } from '../components/format'
 import { useCount, useScrollProgress } from '../lib/motion'
@@ -202,7 +203,7 @@ export default function Day({ t, sample, onTone }: { t: T; sample: string; onTon
       <div className="sticky top-0 h-[100svh] overflow-hidden">
         {SKY.map(({ bg }, k) => (
           <div key={bg} ref={(el) => (skies.current[k] = el)} className="absolute inset-0" style={{ backgroundImage: bg, opacity: k ? 0 : 1 }}>
-            {k === SKY.length - 1 && <div className="stars absolute inset-0" />}
+            {k === SKY.length - 1 && <Stars />}
           </div>
         ))}
         <Sun innerRef={sun} />

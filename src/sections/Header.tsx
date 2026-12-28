@@ -23,7 +23,7 @@ export default function Header({ language, setLanguage, t, sky }: { language: La
     ['#faq', t.faq],
   ]
   const paper = open || (solid && !sky)
-  const light = paper || sky === 'light' // dark text and logo
+  const light = paper || sky === 'light' || (!solid && !sky) // dark text and logo
 
   return (
     <header className={`fixed inset-x-0 top-0 z-40 transition-colors duration-300 ${light ? 'text-ink' : 'text-white'} ${paper ? 'bg-white shadow-[0_1px_0_#D5E3E2]' : ''}`} style={{ paddingTop: 'env(safe-area-inset-top, 0px)' }}>

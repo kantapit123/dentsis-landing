@@ -4,7 +4,8 @@ const th = {
   nav: { day: 'หนึ่งวัน', df: 'ค่ามือหมอ', ai: 'ถาม AI', more: 'ฟีเจอร์', pricing: 'แพ็กเกจ', faq: 'คำถาม', cta: 'นัดดูเดโม', menu: 'เมนู', close: 'ปิด' },
   hero: {
     title: ['งานหลังบ้านคลินิก', 'เราขออาสาดูแล'],
-    lede: 'นัดหมาย การเงิน ค่ามือหมอ สต็อก และพนักงาน อยู่ในระบบเดียวที่ทำมาเพื่อคลินิกทำฟัน',
+    lede: ['นัดหมาย การเงิน ค่ามือหมอ สต็อก และพนักงาน', 'อยู่ในโปรแกรมเดียวที่ทำมาเพื่อคลินิกทำฟัน'],
+    sign: 'คลินิกทันตกรรม',
     primary: 'นัดดูเดโม 30 นาที',
     secondary: 'ดูหนึ่งวันในคลินิก',
   },
@@ -230,8 +231,9 @@ const th = {
     ],
   },
   contact: {
-    title: 'ให้เราช่วย\nเรื่องไหนดี',
-    lede: 'บอกเราสั้นๆ แล้วเราจะติดต่อกลับเพื่อนัดเวลา ใช้เวลาคุยประมาณ 30 นาที',
+    title: 'ปิดคลินิกแล้ว\nค่อยมาคุยกัน',
+    lede: 'ทิ้งเบอร์ไว้ เราจะโทรกลับเพื่อนัดเวลาดูเดโมที่คุณสะดวก ใช้เวลาประมาณ 30 นาที',
+    callback: 'เราจะโทรกลับ{when}',
     name: 'ชื่อ',
     phone: 'เบอร์โทร',
     clinic: 'ชื่อคลินิก',
@@ -244,9 +246,8 @@ const th = {
     failed: 'ส่งไม่สำเร็จ ข้อมูลที่กรอกยังอยู่ครบ กรุณาลองอีกครั้ง',
     required: 'กรุณากรอกช่องนี้',
     privacy: 'เราใช้ข้อมูลนี้เพื่อติดต่อนัดเดโมเท่านั้น',
-    card: { title: 'นัดเดโม Dentsis', length: '30 นาที', name: 'ชื่อของคุณ', clinic: 'คลินิกของคุณ', dentists: 'หมอ {n} คน', wait: 'ยังไม่ได้ส่ง', done: 'ส่งแล้ว' },
   },
-  footer: { tagline: 'ระบบบริหารคลินิกทันตกรรม', rights: '© 2026 Dentsis', top: 'กลับขึ้นด้านบน' },
+  footer: { tagline: 'ระบบบริหารคลินิกทันตกรรม', rights: '© 2026 Dentsis', top: 'กลับขึ้นด้านบน', privacy: 'นโยบายความเป็นส่วนตัว' },
 }
 
 /** Files in the bin either open a page of the sample app or lead to the demo form. */
@@ -256,7 +257,8 @@ const en: Copy = {
   nav: { day: 'One day', df: 'Dentist fees', ai: 'Ask AI', more: 'Features', pricing: 'Pricing', faq: 'FAQ', cta: 'Book a demo', menu: 'Menu', close: 'Close' },
   hero: {
     title: ['Clinic back office?', 'We volunteer.'],
-    lede: 'Appointments, money, dentist fees, stock and staff, in one system built for dental clinics.',
+    lede: ['Appointments, money, dentist fees, stock and staff,', 'in one program built for dental clinics.'],
+    sign: 'Dental clinic',
     primary: 'Book a 30-minute demo',
     secondary: 'See a day at the clinic',
   },
@@ -482,8 +484,9 @@ const en: Copy = {
     ],
   },
   contact: {
-    title: 'What can we\nhelp with?',
-    lede: 'Tell us a little and we will call back to set a time. It takes about 30 minutes.',
+    title: 'Close up first.\nThen let us talk.',
+    lede: 'Leave a number and we will call to set a demo time that suits you. It takes about 30 minutes.',
+    callback: 'We call back {when}',
     name: 'Name',
     phone: 'Phone',
     clinic: 'Clinic name',
@@ -496,9 +499,8 @@ const en: Copy = {
     failed: 'That did not send. Everything you typed is still here, please try again.',
     required: 'Please fill this in',
     privacy: 'We only use this to arrange your demo.',
-    card: { title: 'Dentsis demo', length: '30 minutes', name: 'Your name', clinic: 'Your clinic', dentists: 'Dentists: {n}', wait: 'Not sent yet', done: 'Sent' },
   },
-  footer: { tagline: 'Dental clinic management', rights: '© 2026 Dentsis', top: 'Back to top' },
+  footer: { tagline: 'Dental clinic management', rights: '© 2026 Dentsis', top: 'Back to top', privacy: 'Privacy policy' },
 }
 
 export const copy: Record<Language, Copy> = { th, en }
