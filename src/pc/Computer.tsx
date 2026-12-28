@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react'
 import type { Copy } from '../content/copy'
 import { SectionHead } from '../components/ui'
-import { Mark } from '../brand/Face'
+import { Mark } from '../brand/Logo'
 import Bin, { Sheet } from './Bin'
 import Clinic, { type Page } from './Clinic'
 import { bookings, entries, patients, requests, stock } from './clinic-data'

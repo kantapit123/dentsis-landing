@@ -1,6 +1,6 @@
 import { useEffect, useState, type Dispatch, type SetStateAction } from 'react'
 import type { Copy } from '../content/copy'
-import { Wordmark } from '../brand/Face'
+import { Wordmark } from '../brand/Logo'
 import { baht } from '../components/format'
 import { Icon, type IconName } from './Icon'
 import { chip, DOTS, Head, plain, primary, Sheet } from './parts'

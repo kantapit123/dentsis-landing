@@ -1,13 +1,13 @@
 /** @type {import('tailwindcss').Config} */
-// Concept: one clinic day. The page is a poster in the brand teal; the only yellow on it is the characters' eyes.
+// Concept: one clinic day. Calm on purpose: `ground` (a quieter teal) fills large areas, the brand teal is for the logo and controls.
 export default {
   content: ['./index.html', './src/**/*.{ts,tsx}'],
   theme: {
     extend: {
       colors: {
-        teal: { DEFAULT: '#0A6E70', deep: '#07393B', night: '#042426', soft: '#BFE0DE', wash: '#EAF3F2' },
+        teal: { DEFAULT: '#0A6E70', ground: '#0B5052', deep: '#07393B', night: '#042426', soft: '#CADEDC', wash: '#EFF4F3' },
         ink: { DEFAULT: '#07393B', 2: '#48605F' },
-        rule: '#D5E3E2',
+        rule: '#D8E2E1',
       },
       fontFamily: {
         display: ['Outfit', 'Anuphan', 'system-ui', 'sans-serif'],

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import type { Copy, Language } from '../content/copy'
-import { Wordmark } from '../brand/Face'
+import { Wordmark } from '../brand/Logo'
 import type { Tone } from './Day'
 
 export default function Header({ language, setLanguage, t, sky }: { language: Language; setLanguage: (l: Language) => void; t: Copy['nav']; sky: Tone }) {

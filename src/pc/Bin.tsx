@@ -1,6 +1,6 @@
 import { Fragment, useState } from 'react'
 import type { Copy } from '../content/copy'
-import { Mark } from '../brand/Face'
+import { Mark } from '../brand/Logo'
 import type { Page } from './Clinic'
 
 type T = Copy['pc']['bin']

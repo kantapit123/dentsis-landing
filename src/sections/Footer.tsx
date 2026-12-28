@@ -1,5 +1,5 @@
 import type { Copy } from '../content/copy'
-import { Wordmark } from '../brand/Face'
+import { Wordmark } from '../brand/Logo'
 
 export default function Footer({ t }: { t: Copy['footer'] }) {
   return (

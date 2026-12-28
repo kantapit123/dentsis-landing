@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import type { Copy } from '../content/copy'
-import { Mark } from '../brand/Face'
+import { Mark } from '../brand/Logo'
 
 const DENTISTS = ['1', '2–3', '4–6', '7+']
 const REQUIRED = ['name', 'phone', 'clinic'] as const
@@ -53,7 +53,7 @@ export default function Contact({ t }: { t: Copy['contact'] }) {
   )
 
   return (
-    <section id="contact" className="overflow-hidden bg-teal text-white">
+    <section id="contact" className="overflow-hidden bg-teal-ground text-white">
       <div className="wrap grid gap-14 py-24 lg:grid-cols-2 lg:gap-20 lg:py-36">
         <div className="flex flex-col justify-between gap-10">
           <div>

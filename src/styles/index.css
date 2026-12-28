@@ -44,41 +44,59 @@
   }
 }
 
-/* ── Characters ─────────────────────────────────────────────── */
-.eyes {
-  transition: transform 160ms ease-out;
-}
-.blink {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: blink 5.2s infinite;
-}
-@keyframes blink {
-  0%,
-  95%,
-  100% {
-    transform: none;
-  }
-  97.5% {
-    transform: scaleY(0.08);
-  }
-}
-
 .hero-mark {
   margin-bottom: 1.6vw;
 }
 
-@keyframes walk {
-  0%,
-  100% {
-    transform: rotate(-5deg);
-  }
-  25%,
-  75% {
-    transform: translateY(-5px);
-  }
-  50% {
-    transform: rotate(5deg);
+/* ── Sun and moon ───────────────────────────────────────────── */
+.sun,
+.moon {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 64px;
+  height: 64px;
+  will-change: transform;
+}
+/* --low: 0 when the sun is high and pale, 1 when it is near the horizon and orange */
+.sun {
+  --low: 0.4;
+  transform: translate(66vw, 14svh);
+}
+.sun span {
+  position: absolute;
+  border-radius: 50%;
+}
+.sun-glow {
+  inset: -230%;
+  background: radial-gradient(closest-side, rgba(255, 246, 214, 0.95) 14%, rgba(255, 240, 196, 0.5) 30%, rgba(255, 240, 200, 0.16) 58%, transparent);
+}
+.sun-glow-low {
+  background: radial-gradient(closest-side, rgba(250, 190, 120, 0.85) 14%, rgba(246, 178, 116, 0.42) 32%, rgba(240, 176, 124, 0.13) 60%, transparent);
+  opacity: var(--low);
+}
+.sun-disc {
+  inset: 0;
+  background: radial-gradient(#fffef8 48%, #fff3cc 86%, #ffeab0);
+  box-shadow: 0 0 22px 5px rgba(255, 240, 190, 0.85);
+}
+.sun-disc-low {
+  background: radial-gradient(#ffedc8 25%, #ffd795 75%, #fdc981);
+  box-shadow: 0 0 26px 8px rgba(253, 199, 126, 0.75);
+  opacity: var(--low);
+}
+.moon::before {
+  content: '';
+  position: absolute;
+  inset: -110%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(222, 236, 232, 0.24) 28%, rgba(222, 236, 232, 0.07) 62%, transparent);
+}
+@media (min-width: 1024px) {
+  .sun,
+  .moon {
+    width: 104px;
+    height: 104px;
   }
 }
 
@@ -94,9 +112,6 @@
   mask-image: linear-gradient(#000, transparent 62%);
 }
 
-.thinking {
-  animation: walk 700ms ease-in-out infinite;
-}
 .dot {
   animation: dot 800ms ease-in-out infinite;
 }
@@ -115,21 +130,8 @@
     transform: translateY(12px);
   }
 }
-@media (hover: hover) {
-  .card-face:hover .jump {
-    animation: jump 620ms cubic-bezier(0.3, 0.7, 0.3, 1);
-  }
-}
-@keyframes jump {
-  40% {
-    transform: translateY(-22px) rotate(-8deg);
-  }
-  75% {
-    transform: translateY(4px) scaleY(0.94);
-  }
-}
 .desk {
-  background: radial-gradient(90% 120% at 85% 100%, #17898a, transparent 60%), linear-gradient(150deg, #0a5e60, #07393b);
+  background: radial-gradient(90% 120% at 85% 100%, #14696b, transparent 60%), linear-gradient(150deg, #0b5052, #07393b);
 }
 .lunch {
   background: repeating-linear-gradient(135deg, #eef3f3 0 6px, #f8fafb 6px 12px);
@@ -150,12 +152,12 @@
 .slider::-webkit-slider-runnable-track {
   height: 14px;
   border-radius: 99px;
-  background: linear-gradient(to right, #0a6e70 var(--fill), #bfe0de var(--fill));
+  background: linear-gradient(to right, #0a6e70 var(--fill), #cadedc var(--fill));
 }
 .slider::-moz-range-track {
   height: 14px;
   border-radius: 99px;
-  background: linear-gradient(to right, #0a6e70 var(--fill), #bfe0de var(--fill));
+  background: linear-gradient(to right, #0a6e70 var(--fill), #cadedc var(--fill));
 }
 .slider::-webkit-slider-thumb {
   -webkit-appearance: none;

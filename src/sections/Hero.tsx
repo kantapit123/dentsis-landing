@@ -1,9 +1,9 @@
 import type { Copy } from '../content/copy'
-import { Wordmark } from '../brand/Face'
+import { Wordmark } from '../brand/Logo'
 
 export default function Hero({ t }: { t: Copy['hero'] }) {
   return (
-    <section id="top" className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden bg-teal pt-20 text-white">
+    <section id="top" className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden bg-teal-ground pt-20 text-white">
       <div className="wrap flex flex-1 flex-col justify-center gap-6 pb-7">
         <h1 className="font-display text-[min(11.6vw,4.6rem)] sm:text-[min(8.6vw,12.4svh)] font-bold leading-[1.16] tracking-[-0.02em]">
           <span className="block">{t.title[0]}</span>

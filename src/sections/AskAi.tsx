@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 import type { Copy } from '../content/copy'
-import { Face } from '../brand/Face'
 import { Check, SectionHead } from '../components/ui'
 import { useSeen } from '../lib/motion'
 
@@ -47,29 +46,26 @@ export default function AskAi({ t }: { t: Copy['ai'] }) {
               </button>
             ))}
           </div>
-          <div className="mt-6 flex items-end gap-4">
-            <Face name="chat" onDark open={ready ? 1 : 0.15} className={`h-20 w-20 shrink-0 sm:h-28 sm:w-28 ${ready ? '' : 'thinking'}`} />
-            <div className="min-h-[248px] flex-1 rounded-[28px] rounded-bl-md bg-teal p-6 sm:p-7" aria-live="polite">
-              {ready ? (
-                <div key={q} className="answer">
-                  <p className="text-[20px] font-semibold leading-snug">{a}</p>
-                  <dl className="mt-4 text-[18px]">
-                    {rows.map(([k, v]) => (
-                      <div key={k} className="flex justify-between gap-4 border-t border-white/20 py-2.5">
-                        <dt className="num">{k}</dt>
-                        <dd className="num font-semibold">{v}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                </div>
-              ) : (
-                <span className="flex gap-2 pt-2" aria-hidden="true">
-                  {[0, 1, 2].map((i) => (
-                    <span key={i} className="dot h-3 w-3 rounded-full bg-white" style={{ animationDelay: `${i * 0.14}s` }} />
+          <div className="mt-6 min-h-[248px] rounded-[28px] rounded-bl-md bg-teal p-6 sm:p-7" aria-live="polite">
+            {ready ? (
+              <div key={q} className="answer">
+                <p className="text-[20px] font-semibold leading-snug">{a}</p>
+                <dl className="mt-4 text-[18px]">
+                  {rows.map(([k, v]) => (
+                    <div key={k} className="flex justify-between gap-4 border-t border-white/20 py-2.5">
+                      <dt className="num">{k}</dt>
+                      <dd className="num font-semibold">{v}</dd>
+                    </div>
                   ))}
-                </span>
-              )}
-            </div>
+                </dl>
+              </div>
+            ) : (
+              <span className="flex gap-2 pt-2" aria-hidden="true">
+                {[0, 1, 2].map((i) => (
+                  <span key={i} className="dot h-3 w-3 rounded-full bg-white" style={{ animationDelay: `${i * 0.14}s` }} />
+                ))}
+              </span>
+            )}
           </div>
           <p className="mt-4 text-right text-[15px] text-teal-soft">{t.note}</p>
         </div>
