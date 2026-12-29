@@ -9,6 +9,6 @@ export const company = {
   phoneHref: 'tel:+66910648085',
   line: '', // LINE OA ID, with the @
   lineUrl: '',
-  email: '', // fill in once the mailbox on dentsis.work receives mail
+  email: 'hello@dentsis.work', // forwards to the owner's mailbox (Cloudflare Email Routing)
   privacyUrl: '/privacy',
 }
