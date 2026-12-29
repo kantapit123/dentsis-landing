@@ -1,7 +1,7 @@
 /**
  * Cloudflare Pages Function: POST /api/demo. Tells the owner about a demo request, by Discord and by email.
- * Each channel is on when its secrets are set (see DEPLOY.md). The visitor hears "sent" when at least one channel
- * took the request, and "not sent" otherwise. It never pretends.
+ * Each channel is on when its secrets are set (see DEPLOY.md). The visitor hears "sent" as soon as one channel took
+ * the request, while the other finishes in the background, and "not sent" when none did. It never pretends.
  */
 interface Env {
   /** Discord, Slack or Google Chat webhook */
@@ -16,7 +16,7 @@ interface Env {
 const clean = (v: unknown, max: number) => (typeof v === 'string' ? v.replace(/[\u0000-\u0009\u000b-\u001f]/g, ' ').trim().slice(0, max) : '')
 const reply = (status: number, ok: boolean) => Response.json({ ok }, { status })
 
-export async function onRequestPost({ request, env }: { request: Request; env: Env }): Promise<Response> {
+export async function onRequestPost({ request, env, waitUntil }: { request: Request; env: Env; waitUntil: (p: Promise<unknown>) => void }): Promise<Response> {
   let body: Record<string, unknown>
   try {
     body = (await request.json()) as Record<string, unknown>
@@ -34,9 +34,17 @@ export async function onRequestPost({ request, env }: { request: Request; env: E
   const text = [`ขอนัดเดโม Dentsis`, `ชื่อ: ${name}`, `โทร: ${phone}`, `คลินิก: ${clinic}`, `จำนวนหมอ: ${clean(body.dentists, 10) || '-'}`, `ข้อความ: ${clean(body.message, 1000) || '-'}`].join('\n')
   const channels = [viaWebhook(env, text), viaEmail(env, `ขอนัดเดโม: ${clinic.replace(/\s+/g, ' ')}`, text)].filter((c): c is Promise<boolean> => c !== null)
   if (!channels.length) return reply(503, false)
-  const ok = (await Promise.all(channels)).some(Boolean)
+  waitUntil(Promise.all(channels)) // lets the slower channel finish after the reply
+  const ok = await firstAccepted(channels)
   return reply(ok ? 200 : 502, ok)
 }
+
+/** true as soon as one channel accepts, false once all have failed */
+const firstAccepted = (channels: Promise<boolean>[]) =>
+  Promise.any(channels.map((c) => c.then((ok) => ok || Promise.reject()))).then(
+    () => true,
+    () => false,
+  )
 
 /** null when the channel is not set up */
 function viaWebhook(env: Env, text: string): Promise<boolean> | null {
@@ -58,15 +66,18 @@ function viaEmail(env: Env, subject: string, text: string): Promise<boolean> | n
   )
 }
 
-/** One retry when told to slow down. Logs the status only, never the visitor's details. */
+/** One retry when told to slow down. Logs the status and time only, never the visitor's details. */
 async function deliver(channel: string, send: () => Promise<Response>): Promise<boolean> {
+  const start = Date.now()
   try {
     let res = await send()
     if (res.status === 429) {
       await new Promise((r) => setTimeout(r, 1500))
       res = await send()
     }
-    if (!res.ok) console.error('demo request:', channel, 'answered', res.status)
+    const line = ['demo request:', channel, 'answered', res.status, 'in', Date.now() - start, 'ms']
+    if (res.ok) console.log(...line)
+    else console.error(...line)
     return res.ok
   } catch {
     console.error('demo request:', channel, 'could not be reached')
